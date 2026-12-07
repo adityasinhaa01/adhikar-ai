@@ -55,6 +55,25 @@ function LegalAidLocatorCard(props: { readonly heading: string; readonly locatio
   );
 }
 
+function PlanTabBody(props: {
+  readonly activeTab: SectionTab;
+  readonly plan: CompiledAdhikarPlan;
+  readonly locationContext: string;
+  readonly labels: ReturnType<typeof getBilingualLabels>;
+}) {
+  const { activeTab, plan, locationContext, labels } = props;
+  return (
+    <div className={activeTab === "plan" ? "space-y-6" : "hidden"}>
+      {plan.urgency === "CRITICAL" || plan.urgency === "HIGH" ? <LegalAidLocatorCard heading={labels.legalAidHeading} locationContext={locationContext} /> : null}
+      <div className="grid gap-6 md:grid-cols-2">
+        <DeadlineCard plan={plan} heading={labels.deadlineHeading} downloadLabel={labels.downloadIcs} />
+        <DocumentGapCard gap={plan.documentGap} heading={labels.gapHeading} readinessPrefix={labels.readinessPrefix} />
+      </div>
+      <ActionStepsList actions={plan.actions} heading={labels.actionsHeading} />
+    </div>
+  );
+}
+
 export function ActionPlanView({ plan, cached, locationContext, onRecompileWithDocument, chatOpenSignal }: ActionPlanViewProps): JSX.Element {
   const [speaking, setSpeaking] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
@@ -75,14 +94,7 @@ export function ActionPlanView({ plan, cached, locationContext, onRecompileWithD
     <div className="space-y-5">
       <StatusBanner plan={plan} cached={cached} lang={lang} labels={labels} speaking={speaking} onToggleLang={() => setLang((prev) => (prev === "en" ? "hi" : "en"))} onToggleSpeech={handleSpeechToggle} onOpenExport={() => setExportOpen(true)} />
       <SectionTabsBar activeTab={activeTab} onSelect={setActiveTab} />
-      <div className={activeTab === "plan" ? "space-y-6" : "hidden"}>
-        {plan.urgency === "CRITICAL" || plan.urgency === "HIGH" ? <LegalAidLocatorCard heading={labels.legalAidHeading} locationContext={locationContext} /> : null}
-        <div className="grid gap-6 md:grid-cols-2">
-          <DeadlineCard plan={plan} heading={labels.deadlineHeading} downloadLabel={labels.downloadIcs} />
-          <DocumentGapCard gap={plan.documentGap} heading={labels.gapHeading} readinessPrefix={labels.readinessPrefix} />
-        </div>
-        <ActionStepsList actions={plan.actions} heading={labels.actionsHeading} />
-      </div>
+      <PlanTabBody activeTab={activeTab} plan={plan} locationContext={locationContext} labels={labels} />
       <div className={activeTab === "chatbot" ? "space-y-4" : "hidden"}>
         <ClarificationChatPanel plan={plan} onRecompileWithDocument={onRecompileWithDocument} openSignal={chatOpenSignal} />
       </div>

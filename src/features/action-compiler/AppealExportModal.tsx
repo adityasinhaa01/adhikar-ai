@@ -42,6 +42,17 @@ function ExportActions(props: {
   );
 }
 
+function ExportDialogHeader({ closeBtnRef, onClose }: { readonly closeBtnRef: React.RefObject<HTMLButtonElement | null>; readonly onClose: () => void }) {
+  return (
+    <div className="no-print flex items-center justify-between gap-2">
+      <h2 id="export-modal-title" className="text-base font-bold">Human Verification &amp; Appeal Export Gate</h2>
+      <button ref={closeBtnRef} type="button" onClick={onClose} aria-label="Close export modal" className="rounded border border-current/40 p-1 hover:bg-current/10">
+        <X className="h-4 w-4" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
 export function AppealExportModal({ isOpen, plan, onClose }: AppealExportModalProps): JSX.Element | null {
   const [confirmed, setConfirmed] = useState(false);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -65,12 +76,7 @@ export function AppealExportModal({ isOpen, plan, onClose }: AppealExportModalPr
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="export-modal-title" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
       <div className="print-appeal-packet w-full max-w-2xl space-y-4 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-7 py-6 text-[var(--text-primary)]">
-        <div className="no-print flex items-center justify-between gap-2">
-          <h2 id="export-modal-title" className="text-base font-bold">Human Verification &amp; Appeal Export Gate</h2>
-          <button ref={closeBtnRef} type="button" onClick={onClose} aria-label="Close export modal" className="rounded border border-current/40 p-1 hover:bg-current/10">
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+        <ExportDialogHeader closeBtnRef={closeBtnRef} onClose={onClose} />
         <pre className="max-h-60 overflow-auto whitespace-pre-wrap rounded border border-current/25 p-3 text-xs">{plan.formalAppealDraft}</pre>
         <label className="no-print flex items-start gap-2 text-sm">
           <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} className="mt-1 h-4 w-4" />

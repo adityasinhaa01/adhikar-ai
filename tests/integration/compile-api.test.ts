@@ -22,7 +22,7 @@ describe("/api/health & /api/compile integration", () => {
   });
 
   it("returns health status", async () => {
-    const res = await healthGet();
+    const res = await healthGet(new Request("http://localhost:3000/api/health"));
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.status).toBe("ok");

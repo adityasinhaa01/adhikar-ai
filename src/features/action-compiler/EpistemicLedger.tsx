@@ -40,6 +40,23 @@ function ClaimFilterTabs(props: {
   );
 }
 
+function ClaimList({ claims }: { readonly claims: readonly EpistemicClaim[] }) {
+  if (claims.length === 0) return <p className="text-base text-[var(--text-muted)]">No claims match this provenance filter.</p>;
+  return (
+    <ul className="space-y-2.5">
+      {claims.map((claim) => (
+        <li key={claim.id} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 text-base">
+          <p className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono-code rounded border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-bold text-[var(--accent-warm)]">{claim.origin}</span>
+            <span className="font-mono-code text-[var(--text-muted)]">{claim.citation}</span>
+          </p>
+          <p className="mt-1.5">{claim.statement}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function EpistemicLedger({
   claims,
   heading,
@@ -56,21 +73,7 @@ export function EpistemicLedger({
         <h3 id="ledger-heading" className="text-[1.2rem] font-bold">{heading}</h3>
         <ClaimFilterTabs activeTab={activeTab} onSelect={setActiveTab} />
       </div>
-      {filtered.length === 0 ? (
-        <p className="text-base text-[var(--text-muted)]">No claims match this provenance filter.</p>
-      ) : (
-        <ul className="space-y-2.5">
-          {filtered.map((claim) => (
-            <li key={claim.id} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 text-base">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono-code rounded border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-bold text-[var(--accent-warm)]">{claim.origin}</span>
-                <span className="font-mono-code text-[var(--text-muted)]">{claim.citation}</span>
-              </div>
-              <p className="mt-1.5">{claim.statement}</p>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ClaimList claims={filtered} />
     </section>
   );
 }

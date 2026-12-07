@@ -54,6 +54,25 @@ function scrollAndFocus(elementId: string, focusId: string): void {
   document.getElementById(focusId)?.focus();
 }
 
+function WorkspaceResultsColumn(props: {
+  readonly ctrl: ReturnType<typeof useAdhikarController>;
+  readonly chatOpenSignal: number;
+  readonly onQuickStartDemo?: (() => void) | undefined;
+}) {
+  const { ctrl, chatOpenSignal, onQuickStartDemo } = props;
+  if (ctrl.plan) {
+    return (
+      <ActionPlanView plan={ctrl.plan} cached={ctrl.cached} locationContext={ctrl.locationContext} onRecompileWithDocument={ctrl.recompileWithDocument} chatOpenSignal={chatOpenSignal} />
+    );
+  }
+  return (
+    <>
+      <EmptyActionPlaceholder />
+      <ClarificationChatPanel plan={null} onRecompileWithDocument={ctrl.recompileWithDocument} onQuickStartDemo={onQuickStartDemo} openSignal={chatOpenSignal} />
+    </>
+  );
+}
+
 export function AdhikarWorkspace(): JSX.Element {
   const ctrl = useAdhikarController();
   const [chatOpenSignal, setChatOpenSignal] = useState(0);
@@ -76,11 +95,7 @@ export function AdhikarWorkspace(): JSX.Element {
           {ctrl.error ? <div role="alert" className="rounded-[14px] border border-[var(--error-text)] bg-[var(--error-bg)] p-5 text-base font-semibold text-[var(--error-text)]">{ctrl.error}</div> : null}
         </div>
         <div className="space-y-6">
-          {ctrl.plan ? (
-            <ActionPlanView plan={ctrl.plan} cached={ctrl.cached} locationContext={ctrl.locationContext} onRecompileWithDocument={ctrl.recompileWithDocument} chatOpenSignal={chatOpenSignal} />
-          ) : (
-            <><EmptyActionPlaceholder /><ClarificationChatPanel plan={null} onRecompileWithDocument={ctrl.recompileWithDocument} onQuickStartDemo={firstDemo ? () => ctrl.selectScenario(firstDemo) : undefined} openSignal={chatOpenSignal} /></>
-          )}
+          <WorkspaceResultsColumn ctrl={ctrl} chatOpenSignal={chatOpenSignal} onQuickStartDemo={firstDemo ? () => ctrl.selectScenario(firstDemo) : undefined} />
         </div>
       </main>
       <MobileA11yMenu colorMode={ctrl.colorMode} highContrast={ctrl.highContrast} onToggleColorMode={ctrl.toggleColorMode} onToggleContrast={ctrl.toggleHighContrast} />

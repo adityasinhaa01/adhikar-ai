@@ -200,4 +200,5 @@ The application will be live at `http://localhost:3000` with automated health ch
 ## 7. Audit Artifacts & Documentation
 
 * **Quality & Testing Reports:** [CODE_QUALITY.md](CODE_QUALITY.md) · [code-quality-report.json](code-quality-report.json) · [TESTING.md](TESTING.md) · [testing-report.json](testing-report.json) · [SECURITY.md](SECURITY.md) · [API_DOCS.md](API_DOCS.md)
+* **Architecture Decision Records:** [ADR-001](docs/adr/001-neuro-symbolic-statutory-compilation.md) · [ADR-002](docs/adr/002-hexagonal-ports-and-adapters.md) · [ADR-003](docs/adr/003-stateless-pii-redaction-and-prompt-fencing.md)
 * **Engineering Specifications:** [docs/architecture.md](docs/architecture.md) · [docs/security.md](docs/security.md) · [docs/threat-model.md](docs/threat-model.md) · [docs/openapi.yaml](docs/openapi.yaml) · [docs/testing.md](docs/testing.md) · [docs/accessibility.md](docs/accessibility.md) · [docs/performance.md](docs/performance.md) · [docs/quality-report.md](docs/quality-report.md) · [docs/requirements-traceability.md](docs/requirements-traceability.md)

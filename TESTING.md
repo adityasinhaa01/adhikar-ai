@@ -1,14 +1,14 @@
 # Testing & Mutation Report
 
-Generated: 2026-12-07T19:46:48.369Z
+Generated: 2026-12-07T20:00:30.743Z
 
 ## 1. Vitest V8 Coverage Summary
 
 | Metric | Percentage | Threshold |
 |---|---:|---:|
 | Statements | 100% | >= 98.5% |
-| Branches | 98.71% | >= 98.5% |
-| Functions | 99.5% | >= 98.5% |
+| Branches | 98.74% | >= 98.5% |
+| Functions | 99.51% | >= 98.5% |
 | Lines | 100% | >= 98.5% |
 
 ### Per-File Coverage Breakdown
@@ -20,6 +20,7 @@ Generated: 2026-12-07T19:46:48.369Z
 | `src/app/api/health/route.ts` | 100% | 100% | 100% | 100% |
 | `src/app/page.tsx` | 100% | 100% | 100% | 100% |
 | `src/application/use-cases/compile-adhikar-plan.ts` | 100% | 100% | 100% | 100% |
+| `src/domain/policies/action-step-builder.ts` | 100% | 100% | 100% | 100% |
 | `src/domain/policies/appeal-packet-compiler.ts` | 100% | 100% | 100% | 100% |
 | `src/domain/policies/deadline-calculator.ts` | 100% | 100% | 100% | 100% |
 | `src/domain/policies/evidence-gap-solver.ts` | 100% | 100% | 100% | 100% |
@@ -28,7 +29,7 @@ Generated: 2026-12-07T19:46:48.369Z
 | `src/domain/sanitization/input-sanitizer.ts` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/ActionPlanTabs.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/ActionPlanView.tsx` | 100% | 100% | 100% | 100% |
-| `src/features/action-compiler/AppealExportModal.tsx` | 100% | 93.75% | 100% | 100% |
+| `src/features/action-compiler/AppealExportModal.tsx` | 100% | 94.11% | 100% | 100% |
 | `src/features/action-compiler/bilingual-presenter.ts` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/ClarificationChatPanel.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/ClarificationMessageList.tsx` | 100% | 95.65% | 100% | 100% |
@@ -42,13 +43,14 @@ Generated: 2026-12-07T19:46:48.369Z
 | `src/features/notice-capture/demo-scenarios.ts` | 100% | 100% | 100% | 100% |
 | `src/features/notice-capture/NoticeInputForm.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/notice-capture/VoiceDictationControl.tsx` | 100% | 100% | 100% | 100% |
-| `src/features/workspace/AdhikarWorkspace.tsx` | 100% | 92.3% | 100% | 100% |
-| `src/features/workspace/compile-api-client.ts` | 100% | 90.9% | 100% | 100% |
+| `src/features/workspace/AdhikarWorkspace.tsx` | 100% | 92.59% | 100% | 100% |
+| `src/features/workspace/compile-api-client.ts` | 100% | 90% | 100% | 100% |
 | `src/features/workspace/HeroEditorialArt.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/workspace/LandingOverview.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/workspace/use-adhikar-controller.ts` | 100% | 100% | 100% | 100% |
 | `src/features/workspace/WorkspaceHeader.tsx` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/composition/service-factory.ts` | 100% | 100% | 100% | 100% |
+| `src/infrastructure/gemini/clarify-prompt-helpers.ts` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/gemini/extraction-prompt.ts` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/gemini/gemini-clarify-assistant.ts` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/gemini/gemini-notice-extractor.ts` | 100% | 100% | 100% | 100% |
@@ -62,7 +64,7 @@ Generated: 2026-12-07T19:46:48.369Z
 | `src/infrastructure/verifiers/nager-holiday-verifier.ts` | 100% | 100% | 100% | 100% |
 | `src/shared/configuration/env.ts` | 100% | 100% | 100% | 100% |
 | `src/shared/errors/app-error.ts` | 100% | 100% | 100% | 100% |
-| `src/shared/http/api-route-helpers.ts` | 100% | 97.67% | 100% | 100% |
+| `src/shared/http/api-route-helpers.ts` | 100% | 98.07% | 100% | 100% |
 | `src/shared/utilities/redacting-logger.ts` | 100% | 91.66% | 100% | 100% |
 | `src/shared/validation/clarify-schemas.ts` | 100% | 100% | 100% | 100% |
 | `src/shared/validation/compile-schemas.ts` | 100% | 100% | 100% | 100% |
@@ -71,12 +73,13 @@ Generated: 2026-12-07T19:46:48.369Z
 ## 2. StrykerJS Domain Mutation Testing (`src/domain/**/*.ts`)
 
 - **Mutation Score:** 100% (Threshold: >= 99.5%)
-- **Summary:** 501 killed, 7 timeout, 0 survived / 508 total evaluated
+- **Summary:** 501 killed, 6 timeout, 0 survived / 507 total evaluated
 
 | File | Killed | Timeout | Survived | NoCoverage | Score |
 |---|---:|---:|---:|---:|---:|
-| `src/domain/policies/appeal-packet-compiler.ts` | 101 | 0 | 0 | 0 | 100% |
-| `src/domain/policies/deadline-calculator.ts` | 86 | 7 | 0 | 0 | 100% |
+| `src/domain/policies/action-step-builder.ts` | 21 | 0 | 0 | 0 | 100% |
+| `src/domain/policies/appeal-packet-compiler.ts` | 80 | 0 | 0 | 0 | 100% |
+| `src/domain/policies/deadline-calculator.ts` | 86 | 6 | 0 | 0 | 100% |
 | `src/domain/policies/evidence-gap-solver.ts` | 52 | 0 | 0 | 0 | 100% |
 | `src/domain/policies/offline-fallback-extractor.ts` | 150 | 0 | 0 | 0 | 100% |
 | `src/domain/policies/urgency-classifier.ts` | 58 | 0 | 0 | 0 | 100% |

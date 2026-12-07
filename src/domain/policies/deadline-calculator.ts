@@ -29,11 +29,7 @@ function advanceOneUtcDay(date: Date): Date {
   return new Date(date.getTime() + MS_PER_DAY);
 }
 
-function advanceToNextBusinessDay(
-  startDate: Date,
-  holidaySet: ReadonlySet<string>,
-  holidaysApplied: Set<string>,
-): Date {
+function advanceToNextBusinessDay(startDate: Date, holidaySet: ReadonlySet<string>, holidaysApplied: Set<string>): Date {
   let cursor = startDate;
   while (isWeekend(cursor) || holidaySet.has(formatUtcDate(cursor))) {
     const iso = formatUtcDate(cursor);
@@ -51,35 +47,23 @@ function computeDeadlineDate(
 ): { readonly deadlineDate: Date; readonly holidaysApplied: readonly string[] } {
   const holidaysApplied = new Set<string>();
   let cursor = startDate;
-
   if (businessDaysOnly) {
     let remaining = windowDays;
     while (remaining > 0) {
       cursor = advanceOneUtcDay(cursor);
       const iso = formatUtcDate(cursor);
       if (holidaySet.has(iso)) holidaysApplied.add(iso);
-      if (!isWeekend(cursor) && !holidaySet.has(iso)) {
-        remaining -= 1;
-      }
+      if (!isWeekend(cursor) && !holidaySet.has(iso)) remaining -= 1;
     }
   } else {
     cursor = new Date(startDate.getTime() + windowDays * MS_PER_DAY);
   }
-
   const rolledDate = advanceToNextBusinessDay(cursor, holidaySet, holidaysApplied);
   return { deadlineDate: rolledDate, holidaysApplied: [...holidaysApplied] };
 }
 
 function emptyDeadlineSummary(noticeDateIso: string | null, ruleApplied: string): DeadlineSummary {
-  return {
-    noticeDateIso,
-    computedDeadlineIso: null,
-    daysRemaining: null,
-    isExpired: false,
-    goodCauseEligible: false,
-    holidaysApplied: [],
-    ruleApplied,
-  };
+  return { noticeDateIso, computedDeadlineIso: null, daysRemaining: null, isExpired: false, goodCauseEligible: false, holidaysApplied: [], ruleApplied };
 }
 
 function hasValidWindow(

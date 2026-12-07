@@ -1,25 +1,32 @@
 {
-  "generatedAtIso": "2026-12-07T19:46:48.369Z",
+  "generatedAtIso": "2026-12-07T20:00:30.743Z",
   "coverage": {
     "provider": "@vitest/coverage-v8",
     "statementsPct": 100,
-    "branchesPct": 98.71,
-    "functionsPct": 99.5,
+    "branchesPct": 98.74,
+    "functionsPct": 99.51,
     "linesPct": 100
   },
   "mutation": {
     "tool": "@stryker-mutator/core",
     "scope": "src/domain/**/*.ts",
     "killed": 501,
-    "timeout": 7,
+    "timeout": 6,
     "survived": 0,
     "noCoverage": 0,
     "ignored": 0,
-    "totalEvaluated": 508,
+    "totalEvaluated": 507,
     "scorePct": 100,
     "perFile": {
+      "src/domain/policies/action-step-builder.ts": {
+        "killed": 21,
+        "timeout": 0,
+        "survived": 0,
+        "noCoverage": 0,
+        "scorePct": 100
+      },
       "src/domain/policies/appeal-packet-compiler.ts": {
-        "killed": 101,
+        "killed": 80,
         "timeout": 0,
         "survived": 0,
         "noCoverage": 0,
@@ -27,7 +34,7 @@
       },
       "src/domain/policies/deadline-calculator.ts": {
         "killed": 86,
-        "timeout": 7,
+        "timeout": 6,
         "survived": 0,
         "noCoverage": 0,
         "scorePct": 100

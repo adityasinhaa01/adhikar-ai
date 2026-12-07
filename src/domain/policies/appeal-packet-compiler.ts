@@ -1,5 +1,4 @@
 import type {
-  CompiledActionStep,
   CompiledAdhikarPlan,
   DeadlineSummary,
   DocumentGapSummary,
@@ -8,6 +7,7 @@ import type {
   UrgencyTier,
   VerifiedStatuteRecord,
 } from "@/domain/models/adhikar-types";
+import { buildActionSteps } from "@/domain/policies/action-step-builder";
 import type { SanitizedInputResult } from "@/domain/sanitization/input-sanitizer";
 
 interface CompileAppealPacketInput {
@@ -71,42 +71,6 @@ function buildClaims(input: CompileAppealPacketInput): readonly EpistemicClaim[]
   return [...claims, ...buildMissingAndSecurityClaims(input)];
 }
 
-function buildActions(
-  entity: ExtractedNoticeEntity,
-  deadline: DeadlineSummary,
-  gap: DocumentGapSummary,
-): readonly CompiledActionStep[] {
-  const steps: CompiledActionStep[] = [
-    {
-      stepNumber: 1,
-      title: deadline.goodCauseEligible
-        ? "File Late Appeal with Good-Cause Exception"
-        : "Submit Written Administrative Appeal & Stay Request",
-      instruction: `Send signed appeal letter to ${entity.issuingAuthority} requesting immediate stay of adverse action pending hearing.`,
-      deadlineIso: deadline.computedDeadlineIso,
-      requiresHumanSignOff: true,
-    },
-    {
-      stepNumber: 2,
-      title: "Assemble Missing Evidentiary Records",
-      instruction:
-        gap.missingDocuments.length > 0
-          ? `Gather and attach: ${gap.missingDocuments.join("; ")}.`
-          : "All core statutory documents appear present; verify legibility before submission.",
-      deadlineIso: deadline.computedDeadlineIso,
-      requiresHumanSignOff: false,
-    },
-    {
-      stepNumber: 3,
-      title: "Obtain Submission Receipt & Case Tracking Number",
-      instruction: "Retain timestamped fax, portal confirmation, or certified mail receipt for administrative record.",
-      deadlineIso: deadline.computedDeadlineIso,
-      requiresHumanSignOff: false,
-    },
-  ];
-  return steps;
-}
-
 function formatAppealLetter(input: CompileAppealPacketInput): string {
   const statuteRefs = input.verifiedStatutes.map((s) => `${s.referenceId} (${s.title})`).join("; ");
   const lines = [
@@ -148,7 +112,7 @@ export function compileAppealPacket(input: CompileAppealPacketInput): CompiledAd
     deadlineSummary: input.deadlineSummary,
     documentGap: input.documentGap,
     claims: buildClaims(input),
-    actions: buildActions(input.entity, input.deadlineSummary, input.documentGap),
+    actions: buildActionSteps(input.entity, input.deadlineSummary, input.documentGap),
     formalAppealDraft: formatAppealLetter(input),
     safetyDisclaimer: SAFETY_DISCLAIMER,
   };

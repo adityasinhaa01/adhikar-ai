@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import type { z } from "zod";
 import { getEnv } from "@/shared/configuration/env";
@@ -25,6 +26,14 @@ function enforceAllowedOrigin(request: Request): void {
   }
 }
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+/** Resolves a valid incoming `x-request-id` UUID or generates a fresh correlation UUID. */
+export function resolveRequestId(request?: Request): string {
+  const incoming = request?.headers.get("x-request-id")?.trim();
+  return incoming && UUID_REGEX.test(incoming) ? incoming : crypto.randomUUID();
+}
+
 function buildCorsHeaders(request?: Request): Record<string, string> {
   const origin = request?.headers.get("origin");
   if (!origin) return {};
@@ -33,7 +42,8 @@ function buildCorsHeaders(request?: Request): Record<string, string> {
   return {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, X-Request-Id",
+    "Access-Control-Expose-Headers": "X-Request-Id",
     Vary: "Origin",
   };
 }
@@ -42,15 +52,17 @@ function buildCorsHeaders(request?: Request): Record<string, string> {
 export function handleCorsPreflight(request: Request): NextResponse {
   try {
     enforceAllowedOrigin(request);
-    return new NextResponse(null, { status: 204, headers: buildCorsHeaders(request) });
+    return new NextResponse(null, { status: 204, headers: { ...buildCorsHeaders(request), "X-Request-Id": resolveRequestId(request) } });
   } catch (error) {
     return handleRouteError(error, "CORS preflight rejected", "Origin is not permitted.", request);
   }
 }
 
-/** Returns a JSON `NextResponse` with CORS headers attached for permitted origins. */
+/** Returns a JSON `NextResponse` with CORS and `X-Request-Id` correlation headers attached. */
 export function jsonWithCors(request: Request, body: unknown, status = 200): NextResponse {
-  return NextResponse.json(body, { status, headers: buildCorsHeaders(request) });
+  const requestId = resolveRequestId(request);
+  redactingLogger.info("API request completed", { requestId, status });
+  return NextResponse.json(body, { status, headers: { ...buildCorsHeaders(request), "X-Request-Id": requestId } });
 }
 
 function getClientKey(request: Request): string {
@@ -103,13 +115,15 @@ async function parseValidatedJsonBody<T>(
   return validated.data;
 }
 
-/** Converts thrown `AppError` or unexpected errors into sanitized JSON responses with CORS headers. */
+/** Converts thrown `AppError` or unexpected errors into sanitized JSON responses with CORS and `X-Request-Id` headers. */
 export function handleRouteError(error: unknown, logContext: string, fallbackMessage: string, request?: Request): NextResponse {
-  const cors = buildCorsHeaders(request);
+  const requestId = resolveRequestId(request);
+  const baseHeaders = { ...buildCorsHeaders(request), "X-Request-Id": requestId };
   if (isAppError(error)) {
-    const headers = { ...cors, ...(error.retryAfterSeconds ? { "Retry-After": String(error.retryAfterSeconds) } : {}) };
+    const headers = { ...baseHeaders, ...(error.retryAfterSeconds ? { "Retry-After": String(error.retryAfterSeconds) } : {}) };
+    redactingLogger.warn(logContext, { requestId, code: error.code, statusCode: error.statusCode });
     return NextResponse.json({ error: { code: error.code, message: error.message } }, { status: error.statusCode, headers });
   }
-  redactingLogger.error(logContext, { reason: error instanceof Error ? error.message : String(error) });
-  return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: fallbackMessage } }, { status: 500, headers: cors });
+  redactingLogger.error(logContext, { requestId, reason: error instanceof Error ? error.message : String(error) });
+  return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: fallbackMessage } }, { status: 500, headers: baseHeaders });
 }

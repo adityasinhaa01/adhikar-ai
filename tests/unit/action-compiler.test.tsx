@@ -90,13 +90,13 @@ describe("ActionPlanView, Bilingual, ICS, Checklist, Print, Legal Aid & Clarify"
     vi.stubGlobal("print", printMock);
 
     render(<ActionPlanView plan={samplePlan} cached={false} locationContext="" onRecompileWithDocument={vi.fn()} />);
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
+    expect(screen.getByRole("progressbar")).toHaveAttribute("value", "1");
 
     const gapCheckbox = screen.getByRole("checkbox", { name: "Income Proof" });
     fireEvent.click(gapCheckbox);
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "2");
+    expect(screen.getByRole("progressbar")).toHaveAttribute("value", "2");
     fireEvent.click(gapCheckbox);
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "1");
+    expect(screen.getByRole("progressbar")).toHaveAttribute("value", "1");
 
     const openBtn = screen.getByRole("button", { name: /Review & Export Appeal/i });
     openBtn.focus();
