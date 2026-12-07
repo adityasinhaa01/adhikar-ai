@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { GET as healthGet } from "@/app/api/health/route";
-import { POST as compilePost } from "@/app/api/compile/route";
+import { OPTIONS as compileOptions, POST as compilePost } from "@/app/api/compile/route";
 import { resetRuntimeServicesForTest } from "@/infrastructure/composition/service-factory";
 
 describe("/api/health & /api/compile integration", () => {
@@ -142,6 +142,25 @@ describe("/api/health & /api/compile integration", () => {
     vi.spyOn(hugeReq, "text").mockResolvedValueOnce("x".repeat(14 * 1024 * 1024 + 5));
     expect((await compilePost(hugeReq)).status).toBe(413);
     errSpy.mockRestore();
+  });
+
+  it("handles CORS OPTIONS preflight for allowed and disallowed origins", async () => {
+    const okRes = await compileOptions(
+      new Request("http://localhost:3000/api/compile", {
+        method: "OPTIONS",
+        headers: { origin: "http://localhost:3000" },
+      }),
+    );
+    expect(okRes.status).toBe(204);
+    expect(okRes.headers.get("Access-Control-Allow-Origin")).toBe("http://localhost:3000");
+
+    const badRes = await compileOptions(
+      new Request("http://localhost:3000/api/compile", {
+        method: "OPTIONS",
+        headers: { origin: "https://blocked.example" },
+      }),
+    );
+    expect(badRes.status).toBe(403);
   });
 
   it("handles requests without ALLOWED_ORIGINS and without notice date", async () => {

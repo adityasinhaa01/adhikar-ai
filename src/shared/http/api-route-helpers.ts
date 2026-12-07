@@ -10,15 +10,45 @@ interface RateChecker {
   check(key: string): { readonly allowed: boolean; readonly retryAfterSeconds: number };
 }
 
-function enforceAllowedOrigin(request: Request): void {
+function parseAllowedOrigins(): readonly string[] {
   const allowedRaw = getEnv().ALLOWED_ORIGINS;
-  if (!allowedRaw) return;
+  return allowedRaw ? allowedRaw.split(",").map((item) => item.trim()).filter(Boolean) : [];
+}
+
+function enforceAllowedOrigin(request: Request): void {
+  const allowed = parseAllowedOrigins();
+  if (allowed.length === 0) return;
   const origin = request.headers.get("origin");
   if (!origin) return;
-  const allowed = allowedRaw.split(",").map((item) => item.trim()).filter(Boolean);
   if (!allowed.includes(origin)) {
     throw new AppError("FORBIDDEN_ORIGIN", 403, "Request origin is not permitted.");
   }
+}
+
+function buildCorsHeaders(request?: Request): Record<string, string> {
+  const origin = request?.headers.get("origin");
+  if (!origin) return {};
+  const allowed = parseAllowedOrigins();
+  if (allowed.length > 0 && !allowed.includes(origin)) return { Vary: "Origin" };
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    Vary: "Origin",
+  };
+}
+
+export function handleCorsPreflight(request: Request): NextResponse {
+  try {
+    enforceAllowedOrigin(request);
+    return new NextResponse(null, { status: 204, headers: buildCorsHeaders(request) });
+  } catch (error) {
+    return handleRouteError(error, "CORS preflight rejected", "Origin is not permitted.", request);
+  }
+}
+
+export function jsonWithCors(request: Request, body: unknown, status = 200): NextResponse {
+  return NextResponse.json(body, { status, headers: buildCorsHeaders(request) });
 }
 
 function getClientKey(request: Request): string {
@@ -70,14 +100,12 @@ async function parseValidatedJsonBody<T>(
   return validated.data;
 }
 
-export function handleRouteError(error: unknown, logContext: string, fallbackMessage: string): NextResponse {
+export function handleRouteError(error: unknown, logContext: string, fallbackMessage: string, request?: Request): NextResponse {
+  const cors = buildCorsHeaders(request);
   if (isAppError(error)) {
-    const headers = error.retryAfterSeconds ? { "Retry-After": String(error.retryAfterSeconds) } : undefined;
-    return NextResponse.json(
-      { error: { code: error.code, message: error.message } },
-      { status: error.statusCode, ...(headers ? { headers } : {}) },
-    );
+    const headers = { ...cors, ...(error.retryAfterSeconds ? { "Retry-After": String(error.retryAfterSeconds) } : {}) };
+    return NextResponse.json({ error: { code: error.code, message: error.message } }, { status: error.statusCode, headers });
   }
   redactingLogger.error(logContext, { reason: error instanceof Error ? error.message : String(error) });
-  return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: fallbackMessage } }, { status: 500 });
+  return NextResponse.json({ error: { code: "INTERNAL_ERROR", message: fallbackMessage } }, { status: 500, headers: cors });
 }

@@ -4,8 +4,11 @@ import { getRuntimeServices } from "@/infrastructure/composition/service-factory
 import { Sha256TtlCache } from "@/infrastructure/security/sha256-cache";
 import {
   handleRouteError,
+  jsonWithCors,
   parseGuardedJsonBody,
 } from "@/shared/http/api-route-helpers";
+
+export { handleCorsPreflight as OPTIONS } from "@/shared/http/api-route-helpers";
 import { CompileRequestSchema, type CompileRequestInput } from "@/shared/validation/compile-schemas";
 import { assertValidMagicBytes } from "@/shared/validation/magic-bytes";
 
@@ -26,7 +29,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     const cacheKey = buildCacheKey(payload);
     const cached = services.cache.get(cacheKey);
     if (cached) {
-      return NextResponse.json({ plan: cached, cached: true }, { status: 200 });
+      return jsonWithCors(request, { plan: cached, cached: true }, 200);
     }
 
     const plan = await compileAdhikarPlanUseCase(
@@ -39,8 +42,8 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
 
     services.cache.set(cacheKey, plan);
-    return NextResponse.json({ plan, cached: false }, { status: 200 });
+    return jsonWithCors(request, { plan, cached: false }, 200);
   } catch (error) {
-    return handleRouteError(error, "Unhandled compile route failure", "Unable to compile action plan.");
+    return handleRouteError(error, "Unhandled compile route failure", "Unable to compile action plan.", request);
   }
 }

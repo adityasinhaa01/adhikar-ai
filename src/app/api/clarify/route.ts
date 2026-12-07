@@ -3,8 +3,11 @@ import { sanitizeCitizenInput } from "@/domain/sanitization/input-sanitizer";
 import { getRuntimeServices } from "@/infrastructure/composition/service-factory";
 import {
   handleRouteError,
+  jsonWithCors,
   parseGuardedJsonBody,
 } from "@/shared/http/api-route-helpers";
+
+export { handleCorsPreflight as OPTIONS } from "@/shared/http/api-route-helpers";
 import { redactingLogger } from "@/shared/utilities/redacting-logger";
 import { ClarifyRequestSchema } from "@/shared/validation/clarify-schemas";
 
@@ -25,8 +28,8 @@ export async function POST(request: Request): Promise<NextResponse> {
       sanitizedQuestion: sanitized.sanitizedText,
       history: payload.history,
     });
-    return NextResponse.json(result, { status: 200 });
+    return jsonWithCors(request, result, 200);
   } catch (error) {
-    return handleRouteError(error, "Unhandled clarify route failure", "Unable to process clarification.");
+    return handleRouteError(error, "Unhandled clarify route failure", "Unable to process clarification.", request);
   }
 }

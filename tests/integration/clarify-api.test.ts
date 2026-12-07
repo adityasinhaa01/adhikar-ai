@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
-import { POST as clarifyPost } from "@/app/api/clarify/route";
+import { OPTIONS as clarifyOptions, POST as clarifyPost } from "@/app/api/clarify/route";
 import type { CompiledAdhikarPlan } from "@/domain/models/adhikar-types";
 import { resetRuntimeServicesForTest } from "@/infrastructure/composition/service-factory";
 
@@ -63,6 +63,17 @@ describe("/api/clarify integration", () => {
     const body = await res.json();
     expect(body.suggestedDocumentToAdd).toBe("Income proof");
     expect(warnSpy).toHaveBeenCalled();
+  });
+
+  it("handles CORS OPTIONS preflight for /api/clarify", async () => {
+    const okRes = await clarifyOptions(
+      new Request("http://localhost:3000/api/clarify", {
+        method: "OPTIONS",
+        headers: { origin: "http://localhost:3000" },
+      }),
+    );
+    expect(okRes.status).toBe(204);
+    expect(okRes.headers.get("Access-Control-Allow-Origin")).toBe("http://localhost:3000");
   });
 
   it("enforces 403 origin, 400 validation, 429 rate limit, and 500 error handling", async () => {
