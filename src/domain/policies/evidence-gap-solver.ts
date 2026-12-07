@@ -48,6 +48,7 @@ function matchesRequirement(requirement: string, submittedTokenSets: readonly Re
   return false;
 }
 
+/** Partitions category-specific required evidence into verified-present and missing documents using token matching. */
 export function solveEvidenceGaps(
   category: NoticeCategory,
   submittedDocuments: readonly string[],

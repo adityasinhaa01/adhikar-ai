@@ -1,9 +1,9 @@
 {
-  "generatedAtIso": "2026-12-07T16:09:55.585Z",
+  "generatedAtIso": "2026-12-07T17:42:19.025Z",
   "coverage": {
     "provider": "@vitest/coverage-v8",
     "statementsPct": 100,
-    "branchesPct": 98.68,
+    "branchesPct": 98.67,
     "functionsPct": 100,
     "linesPct": 100
   },

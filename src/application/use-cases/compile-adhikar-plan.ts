@@ -30,6 +30,7 @@ function resolveReferenceDates(
   return { referenceTodayIso, targetYear: Number.parseInt(yearSource.slice(0, 4), 10) };
 }
 
+/** Orchestrates input sanitization, neural/fallback extraction, concurrent statutory verification, and symbolic packet compilation. */
 export async function compileAdhikarPlanUseCase(
   command: CompileAdhikarCommand,
   deps: CompileAdhikarDeps,

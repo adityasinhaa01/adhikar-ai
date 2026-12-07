@@ -1,13 +1,13 @@
 # Testing & Mutation Report
 
-Generated: 2026-12-07T16:09:55.585Z
+Generated: 2026-12-07T17:42:19.025Z
 
 ## 1. Vitest V8 Coverage Summary
 
 | Metric | Percentage | Threshold |
 |---|---:|---:|
 | Statements | 100% | >= 98.5% |
-| Branches | 98.68% | >= 98.5% |
+| Branches | 98.67% | >= 98.5% |
 | Functions | 100% | >= 98.5% |
 | Lines | 100% | >= 98.5% |
 
@@ -26,10 +26,12 @@ Generated: 2026-12-07T16:09:55.585Z
 | `src/domain/policies/offline-fallback-extractor.ts` | 100% | 100% | 100% | 100% |
 | `src/domain/policies/urgency-classifier.ts` | 100% | 100% | 100% | 100% |
 | `src/domain/sanitization/input-sanitizer.ts` | 100% | 100% | 100% | 100% |
+| `src/features/action-compiler/ActionPlanTabs.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/ActionPlanView.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/AppealExportModal.tsx` | 100% | 93.75% | 100% | 100% |
 | `src/features/action-compiler/bilingual-presenter.ts` | 100% | 93.33% | 100% | 100% |
 | `src/features/action-compiler/ClarificationChatPanel.tsx` | 100% | 100% | 100% | 100% |
+| `src/features/action-compiler/ClarificationMessageList.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/DeadlineCard.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/DocumentGapCard.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/EpistemicLedger.tsx` | 100% | 100% | 100% | 100% |
@@ -40,11 +42,12 @@ Generated: 2026-12-07T16:09:55.585Z
 | `src/features/notice-capture/demo-scenarios.ts` | 100% | 100% | 100% | 100% |
 | `src/features/notice-capture/NoticeInputForm.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/notice-capture/VoiceDictationControl.tsx` | 100% | 100% | 100% | 100% |
-| `src/features/workspace/AdhikarWorkspace.tsx` | 100% | 97.05% | 100% | 100% |
+| `src/features/workspace/AdhikarWorkspace.tsx` | 100% | 96% | 100% | 100% |
 | `src/features/workspace/compile-api-client.ts` | 100% | 90% | 100% | 100% |
 | `src/features/workspace/HeroEditorialArt.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/workspace/LandingOverview.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/workspace/use-adhikar-controller.ts` | 100% | 100% | 100% | 100% |
+| `src/features/workspace/WorkspaceHeader.tsx` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/composition/service-factory.ts` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/gemini/extraction-prompt.ts` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/gemini/gemini-clarify-assistant.ts` | 100% | 100% | 100% | 100% |

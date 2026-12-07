@@ -1,3 +1,4 @@
+/** Typed application-layer error carrying an explicit machine code, HTTP status, and optional Retry-After hint. */
 export class AppError extends Error {
   public readonly code: string;
   public readonly statusCode: number;
@@ -19,6 +20,7 @@ export class AppError extends Error {
   }
 }
 
+/** Type guard checking whether an unknown thrown value is an {@link AppError} instance. */
 export function isAppError(error: unknown): error is AppError {
   return error instanceof AppError;
 }

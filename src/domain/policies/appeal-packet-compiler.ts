@@ -138,6 +138,7 @@ function formatAppealLetter(input: CompileAppealPacketInput): string {
   return lines.join("\n");
 }
 
+/** Compiles an auditable action plan, epistemic claim ledger, and formal appeal draft from verified domain inputs. */
 export function compileAppealPacket(input: CompileAppealPacketInput): CompiledAdhikarPlan {
   return {
     planId: input.planId,

@@ -90,6 +90,7 @@ function hasValidWindow(input: DeadlineCalculationInput): boolean {
   );
 }
 
+/** Computes holiday-adjusted statutory appeal deadlines and 30-day good-cause tolling eligibility. */
 export function calculateStatutoryDeadline(input: DeadlineCalculationInput): DeadlineSummary {
   if (!hasValidWindow(input)) {
     return emptyDeadlineSummary(input.noticeDateIso, "INSUFFICIENT_DATE_OR_WINDOW");

@@ -1,3 +1,4 @@
+/** Result of NFC normalization, control-character stripping, and injection detection. */
 export interface SanitizedInputResult {
   readonly sanitizedText: string;
   readonly injectionFlagged: boolean;
@@ -15,6 +16,7 @@ const INJECTION_RULES: ReadonlyArray<{ readonly label: string; readonly pattern:
   { label: "override-policy", pattern: /\boverride\s+(?:safety\s+)?policy\b/i },
 ];
 
+/** Normalizes Unicode to NFC, strips control characters, escapes XML delimiters, and flags prompt-injection patterns. */
 export function sanitizeCitizenInput(rawText: string): SanitizedInputResult {
   const normalized = rawText.normalize("NFC").replace(CONTROL_CHARS_REGEX, "").trim();
   const matchedPatterns: string[] = [];

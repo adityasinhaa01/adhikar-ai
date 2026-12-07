@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 280" fill="none">
+  <rect width="540" height="280" rx="16" fill="#FAF8F5" />
+  <path d="M-10 48 C70 10, 130 102, 220 56 C295 18, 365 88, 550 32" stroke="#EA580C" stroke-opacity="0.28" stroke-width="2.5" stroke-dasharray="6 6" />
+  <path d="M16 244 C108 184, 198 258, 302 204 C392 158, 464 236, 554 198" stroke="#2D4F3E" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round" />
+  <circle cx="44" cy="38" r="14" fill="#EA580C" fill-opacity="0.16" />
+  <circle cx="496" cy="238" r="22" fill="#2D4F3E" fill-opacity="0.16" />
+
+  <!-- Left: Search Folder + Companion Terracotta Folder -->
+  <g transform="translate(22 52) rotate(-3)">
+    <rect width="98" height="106" rx="10" fill="#FFFFFF" stroke="#181715" stroke-width="2" />
+    <text x="12" y="22" fill="#5C5852" font-family="monospace" font-size="10" font-weight="700">SEARCH</text>
+    <rect x="14" y="34" width="44" height="52" rx="4" fill="#FAF8F5" stroke="#181715" stroke-width="1.6" />
+    <path d="M23 64 H49 M36 44 V72 M25 50 L36 46 L47 50" stroke="#EA580C" stroke-width="1.8" stroke-linecap="round" />
+    <circle cx="67" cy="60" r="12" fill="#FFFFFF" stroke="#181715" stroke-width="2" />
+    <path d="M76 69 L87 80" stroke="#181715" stroke-width="2.6" stroke-linecap="round" />
+  </g>
+  <g transform="translate(34 176)">
+    <rect width="92" height="32" rx="7" fill="#EA580C" stroke="#181715" stroke-width="1.6" />
+    <text x="14" y="20" fill="#181715" font-family="sans-serif" font-size="10" font-weight="700">Case Records</text>
+  </g>
+
+  <!-- Middle: Stamp, Deadline & Checklist Card -->
+  <g transform="translate(148 36)">
+    <rect width="210" height="206" rx="14" fill="#FFFFFF" stroke="#DCD8D0" stroke-width="1.5" />
+    <rect x="14" y="16" width="146" height="22" rx="5" fill="#FAF8F5" stroke="#EA580C" stroke-width="1.2" />
+    <text x="22" y="31" fill="#C2410C" font-family="monospace" font-size="10" font-weight="700">7 C.F.R. § 273.15 • Verified</text>
+    <text x="14" y="62" fill="#181715" font-family="sans-serif" font-size="15" font-weight="800">Deadline: 10 Business Days</text>
+    <rect x="14" y="76" width="182" height="66" rx="8" fill="#FAF8F5" stroke="#E6E3DD" stroke-width="1.2" />
+    <text x="24" y="99" fill="#181715" font-family="sans-serif" font-size="11" font-weight="600">☑ Official Appeal Stay Requested</text>
+    <text x="24" y="123" fill="#181715" font-family="sans-serif" font-size="11" font-weight="600">☑ Verification Stamp</text>
+    <!-- Calendar & Clock -->
+    <g transform="translate(14 156)">
+      <rect x="0" y="4" width="22" height="22" rx="3" stroke="#2D4F3E" stroke-width="1.8" />
+      <path d="M0 10 H22 M6 1 V6 M16 1 V6" stroke="#2D4F3E" stroke-width="1.6" />
+      <circle cx="38" cy="15" r="10" stroke="#EA580C" stroke-width="1.8" />
+      <path d="M38 10 V15 L42 18" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round" />
+      <text x="56" y="19" fill="#5C5852" font-family="sans-serif" font-size="11" font-weight="600">Holiday-Adjusted</text>
+    </g>
+  </g>
+
+  <!-- Right: Verification Badges & Appeal Packet Preview -->
+  <text x="372" y="46" fill="#181715" font-family="sans-serif" font-size="9.5" font-weight="700">✓ Grounded Legal Verification</text>
+  <rect x="430" y="56" width="88" height="20" rx="10" fill="#FAF8F5" stroke="#C2410C" stroke-width="1.2" />
+  <text x="443" y="70" fill="#C2410C" font-family="sans-serif" font-size="9.5" font-weight="700">WCAG 2.2 AA</text>
+
+  <g transform="translate(378 96) rotate(2)">
+    <rect width="142" height="142" rx="10" fill="#FFFFFF" stroke="#2F2C29" stroke-width="1.6" />
+    <text x="12" y="24" fill="#181715" font-family="monospace" font-size="9.5" font-weight="800">Appeal Packet - READY</text>
+    <rect x="12" y="36" width="110" height="4" rx="2" fill="#DCD8D0" />
+    <rect x="12" y="46" width="92" height="4" rx="2" fill="#DCD8D0" />
+    <rect x="12" y="56" width="76" height="4" rx="2" fill="#DCD8D0" />
+    <text x="14" y="114" fill="#2F2C29" font-family="sans-serif" font-size="16">✍</text>
+    <g transform="translate(76 74)">
+      <circle cx="26" cy="26" r="24" stroke="#4B32C3" stroke-width="1.8" stroke-dasharray="3 2" />
+      <circle cx="26" cy="26" r="17" stroke="#2F2C29" stroke-width="1.2" />
+      <path d="M17 31 H35 M26 15 V31 M18 20 L26 17 L34 20" stroke="#4B32C3" stroke-width="1.5" stroke-linecap="round" />
+      <text x="26" y="41" text-anchor="middle" fill="#4B32C3" font-family="sans-serif" font-size="5" font-weight="700">OFFICIAL STAMP</text>
+    </g>
+  </g>
+</svg>

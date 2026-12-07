@@ -51,6 +51,7 @@ function extractAuthority(text: string): string {
   return (match[1] as string).trim();
 }
 
+/** Deterministically extracts notice category, authority, date, response window, citations, and vulnerabilities offline. */
 export function extractNoticeDeterministically(sanitizedText: string): ExtractedNoticeEntity {
   const noticeCategory = detectCategory(sanitizedText);
   const noticeDateIso = extractNoticeDate(sanitizedText);

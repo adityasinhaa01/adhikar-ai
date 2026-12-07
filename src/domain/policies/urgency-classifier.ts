@@ -17,6 +17,7 @@ function isHigh(entity: ExtractedNoticeEntity, deadline: DeadlineSummary): boole
   return entity.vulnerableIndicators.length > 0 || nearDeadline;
 }
 
+/** Classifies notice urgency into CRITICAL, HIGH, MODERATE, LOW, or UNKNOWN from deadline and vulnerability signals. */
 export function classifyUrgency(
   entity: ExtractedNoticeEntity,
   deadline: DeadlineSummary,

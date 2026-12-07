@@ -10,6 +10,6 @@ export async function GET(): Promise<NextResponse> {
       model: env.GEMINI_MODEL,
       geminiConfigured: Boolean(env.GEMINI_API_KEY),
     },
-    { status: 200 },
+    { status: 200, headers: { "Cache-Control": "no-store" } },
   );
 }

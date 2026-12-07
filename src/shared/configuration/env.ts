@@ -18,6 +18,7 @@ const EnvSchema = z.object({
 
 type AppEnv = z.infer<typeof EnvSchema>;
 
+/** Parses and validates runtime environment configuration via Zod with safe operational defaults. */
 export function getEnv(): AppEnv {
   return EnvSchema.parse(process.env);
 }
