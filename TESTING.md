@@ -1,14 +1,14 @@
 # Testing & Mutation Report
 
-Generated: 2026-12-07T17:42:19.025Z
+Generated: 2026-12-07T19:15:14.871Z
 
 ## 1. Vitest V8 Coverage Summary
 
 | Metric | Percentage | Threshold |
 |---|---:|---:|
 | Statements | 100% | >= 98.5% |
-| Branches | 98.67% | >= 98.5% |
-| Functions | 100% | >= 98.5% |
+| Branches | 98.7% | >= 98.5% |
+| Functions | 99.5% | >= 98.5% |
 | Lines | 100% | >= 98.5% |
 
 ### Per-File Coverage Breakdown
@@ -55,6 +55,7 @@ Generated: 2026-12-07T17:42:19.025Z
 | `src/infrastructure/security/sha256-cache.ts` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/security/sliding-window-limiter.ts` | 100% | 87.5% | 100% | 100% |
 | `src/infrastructure/verifiers/census-geo-verifier.ts` | 100% | 88.88% | 100% | 100% |
+| `src/infrastructure/verifiers/circuit-breaker.ts` | 100% | 100% | 75% | 100% |
 | `src/infrastructure/verifiers/composite-statutory-verifier.ts` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/verifiers/federal-register-verifier.ts` | 100% | 87.5% | 100% | 100% |
 | `src/infrastructure/verifiers/http-fetch-json.ts` | 100% | 100% | 100% | 100% |

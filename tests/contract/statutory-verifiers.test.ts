@@ -1,4 +1,5 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
+import { VerifierCircuitBreaker } from "@/infrastructure/verifiers/circuit-breaker";
 import { CompositeStatutoryVerifier } from "@/infrastructure/verifiers/composite-statutory-verifier";
 
 describe("CompositeStatutoryVerifier contract", () => {
@@ -125,5 +126,24 @@ describe("CompositeStatutoryVerifier contract", () => {
       targetYear: 2026,
     });
     expect(emptyRes.records).toEqual([]);
+  });
+
+  it("opens VerifierCircuitBreaker after threshold failures and recovers after cooldown", async () => {
+    let now = 1000;
+    const breaker = new VerifierCircuitBreaker(2, 5000, () => now);
+    expect(breaker.getState()).toBe("CLOSED");
+
+    await expect(breaker.execute(async () => { throw new Error("fail-1"); })).rejects.toThrow("fail-1");
+    expect(breaker.getState()).toBe("CLOSED");
+
+    await expect(breaker.execute(async () => { throw new Error("fail-2"); })).rejects.toThrow("fail-2");
+    expect(breaker.getState()).toBe("OPEN");
+
+    await expect(breaker.execute(async () => "should-not-run")).rejects.toThrow("OPEN");
+
+    now += 5000;
+    expect(breaker.getState()).toBe("HALF_OPEN");
+    await expect(breaker.execute(async () => "recovered")).resolves.toBe("recovered");
+    expect(breaker.getState()).toBe("CLOSED");
   });
 });

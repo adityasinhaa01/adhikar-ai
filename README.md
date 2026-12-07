@@ -30,9 +30,26 @@ Every year, millions of citizens lose essential public benefits, healthcare cove
 
 ---
 
-## 2. The Solution: How AdhikarAI Works
+## 2. Chosen Vertical, Approach & How the Solution Works
 
-**AdhikarAI** solves this through a **Neuro-Symbolic Civic Rights Architecture** that pairs multimodal AI extraction with deterministic, pure-TypeScript legal rules and live public statutory APIs:
+### Chosen Vertical
+**Civic Rights, Public Benefits & Statutory Notice Navigation** — a citizen-first multilingual architecture featuring a bilingual English + हिंदी (Devanagari) UI and `hi-IN` speech readout, cleanly extensible to Indian NFSA/RTI/SERC statutory adapters via `StatutoryVerifierPort` (`src/application/ports/statutory-verifier-port.ts`).
+
+### Approach & Neuro-Symbolic Logic
+Pure LLM chatbots hallucinate statutory citations, miscount business-day deadlines across holidays, and lack auditable provenance. AdhikarAI pairs **Gemini 3.5 Flash-Lite** structured entity extraction (with deterministic offline fallback) with **pure TypeScript symbolic domain rules** (`100%` StrykerJS mutation-tested) and **concurrent live statutory API verification** (`Federal Register`, `Nager.Date`, `US Census`).
+
+### How the Solution Works (Step-by-Step)
+1. **Intake & Sanitization:** Citizen submits notice text, voice dictation, or magic-byte-verified PDF/image/audio attachments; input is Unicode `NFC`-normalized and fenced in `<untrusted_citizen_input>`.
+2. **Structured Extraction:** Gemini 3.5 Flash-Lite (or deterministic fallback) extracts agency, notice date, statutory citation, response window, submitted documents, and vulnerability signals.
+3. **Concurrent Verification & Symbolic Compilation:** `CompositeStatutoryVerifier` queries Federal Register, Nager.Date, and US Census concurrently with circuit breakers, then pure domain policies compute holiday-adjusted deadlines, evidence gaps, urgency tier, and epistemic claims.
+4. **Accessible Action Packet:** Citizens review the readiness checklist, download `.ics` calendar reminders, listen in English/Hindi, ask grounded follow-up questions (`/api/clarify`), and export a human-confirmed appeal packet.
+
+### Assumptions Made
+- **Jurisdictional Defaults:** US Federal/State statutory windows and Nager.Date US holiday calendars are used in this MVP because Federal Register, Nager.Date, and US Census expose open, zero-key deterministic REST endpoints; Indian or regional adapters plug directly into `StatutoryVerifierPort`.
+- **Stateless Privacy:** All processing is ephemeral and stateless with no persistent PII database; logs strip emails, phones, SSNs, and API keys via `redactingLogger`.
+- **Human-in-the-Loop Legal Review:** AdhikarAI provides statutory organization and draft preparation, requiring explicit citizen sign-off before submitting any legal appeal.
+
+**AdhikarAI** implements this through a **Neuro-Symbolic Civic Rights Architecture**:
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────────┐
@@ -182,5 +199,5 @@ The application will be live at `http://localhost:3000` with automated health ch
 
 ## 7. Audit Artifacts & Documentation
 
-* **Quality & Testing Reports:** [CODE_QUALITY.md](CODE_QUALITY.md) · [code-quality-report.json](code-quality-report.json) · [TESTING.md](TESTING.md) · [testing-report.json](testing-report.json) · [SECURITY.md](SECURITY.md)
-* **Engineering Specifications:** [docs/architecture.md](docs/architecture.md) · [docs/security.md](docs/security.md) · [docs/testing.md](docs/testing.md) · [docs/accessibility.md](docs/accessibility.md) · [docs/performance.md](docs/performance.md) · [docs/quality-report.md](docs/quality-report.md) · [docs/requirements-traceability.md](docs/requirements-traceability.md)
+* **Quality & Testing Reports:** [CODE_QUALITY.md](CODE_QUALITY.md) · [code-quality-report.json](code-quality-report.json) · [TESTING.md](TESTING.md) · [testing-report.json](testing-report.json) · [SECURITY.md](SECURITY.md) · [API_DOCS.md](API_DOCS.md)
+* **Engineering Specifications:** [docs/architecture.md](docs/architecture.md) · [docs/security.md](docs/security.md) · [docs/threat-model.md](docs/threat-model.md) · [docs/openapi.yaml](docs/openapi.yaml) · [docs/testing.md](docs/testing.md) · [docs/accessibility.md](docs/accessibility.md) · [docs/performance.md](docs/performance.md) · [docs/quality-report.md](docs/quality-report.md) · [docs/requirements-traceability.md](docs/requirements-traceability.md)

@@ -1,0 +1,130 @@
+openapi: 3.1.0
+info:
+  title: AdhikarAI API
+  version: 1.0.0
+  description: Neuro-Symbolic Statutory Notice, Benefit Denial & Civic Rights Action Compiler API.
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+paths:
+  /api/health:
+    get:
+      summary: Service health check
+      responses:
+        "200":
+          description: Service is healthy
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  service:
+                    type: string
+                    example: adhikar-ai
+                  model:
+                    type: string
+                    example: gemini-3.5-flash-lite
+                  geminiConfigured:
+                    type: boolean
+  /api/compile:
+    post:
+      summary: Compile statutory notice into verified civic action plan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [citizenText]
+              properties:
+                citizenText:
+                  type: string
+                  minLength: 10
+                locationContext:
+                  type: string
+                attachments:
+                  type: array
+                  maxItems: 3
+                  items:
+                    type: object
+                    required: [filename, mimeType, base64Data]
+                    properties:
+                      filename:
+                        type: string
+                      mimeType:
+                        type: string
+                      base64Data:
+                        type: string
+      responses:
+        "200":
+          description: Compiled statutory action plan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  plan:
+                    type: object
+                  cached:
+                    type: boolean
+        "400":
+          description: Invalid JSON or Zod schema validation error
+        "403":
+          description: Disallowed request Origin
+        "413":
+          description: Payload exceeds 14 MB limit
+        "415":
+          description: Magic-byte binary signature mismatch
+        "429":
+          description: Rate limit exceeded
+          headers:
+            Retry-After:
+              schema:
+                type: string
+        "500":
+          description: Internal server error
+  /api/clarify:
+    post:
+      summary: Grounded follow-up Q&A over a compiled action plan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [plan, question]
+              properties:
+                plan:
+                  type: object
+                question:
+                  type: string
+                  minLength: 3
+                history:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      role:
+                        type: string
+                        enum: [user, assistant]
+                      text:
+                        type: string
+      responses:
+        "200":
+          description: Grounded clarification response
+        "400":
+          description: Validation error
+        "403":
+          description: Disallowed request Origin
+        "429":
+          description: Rate limit exceeded
+        "500":
+          description: Internal server error

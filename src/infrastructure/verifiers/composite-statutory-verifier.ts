@@ -6,15 +6,21 @@ import type {
 import type { VerifiedStatuteRecord } from "@/domain/models/adhikar-types";
 import { redactingLogger } from "@/shared/utilities/redacting-logger";
 import { fetchCensusJurisdiction } from "@/infrastructure/verifiers/census-geo-verifier";
+import { VerifierCircuitBreaker } from "@/infrastructure/verifiers/circuit-breaker";
 import { fetchFederalRegisterStatutes } from "@/infrastructure/verifiers/federal-register-verifier";
 import { fetchNagerUsHolidays } from "@/infrastructure/verifiers/nager-holiday-verifier";
 
+/** Concurrent public statutory verifier with per-provider circuit breakers and Promise.allSettled degradation. */
 export class CompositeStatutoryVerifier implements StatutoryVerifierPort {
+  private readonly frBreaker = new VerifierCircuitBreaker();
+  private readonly holidayBreaker = new VerifierCircuitBreaker();
+  private readonly geoBreaker = new VerifierCircuitBreaker();
+
   public async verify(input: StatutoryVerificationInput): Promise<StatutoryVerificationOutput> {
     const [frResult, holidayResult, geoResult] = await Promise.allSettled([
-      fetchFederalRegisterStatutes(input.category, input.citation),
-      fetchNagerUsHolidays(input.targetYear),
-      fetchCensusJurisdiction(input.locationContext),
+      this.frBreaker.execute(() => fetchFederalRegisterStatutes(input.category, input.citation)),
+      this.holidayBreaker.execute(() => fetchNagerUsHolidays(input.targetYear)),
+      this.geoBreaker.execute(() => fetchCensusJurisdiction(input.locationContext)),
     ]);
 
     const records: VerifiedStatuteRecord[] = [];

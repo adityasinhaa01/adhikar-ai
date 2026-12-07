@@ -1,6 +1,6 @@
 # Code Quality Report
 
-Generated: 2026-12-07T17:42:19.025Z
+Generated: 2026-12-07T19:15:14.871Z
 
 ## Static Analysis & Quality Gates
 
@@ -14,7 +14,7 @@ Generated: 2026-12-07T17:42:19.025Z
 
 ## Per-File Size & Function Count (`src/**/*.{ts,tsx}`)
 
-Total source files analyzed: **56**
+Total source files analyzed: **57**
 
 | File | Lines | Functions |
 |---|---:|---:|
@@ -63,7 +63,8 @@ Total source files analyzed: **56**
 | `src/infrastructure/security/sha256-cache.ts` | 51 | 3 |
 | `src/infrastructure/security/sliding-window-limiter.ts` | 37 | 2 |
 | `src/infrastructure/verifiers/census-geo-verifier.ts` | 38 | 1 |
-| `src/infrastructure/verifiers/composite-statutory-verifier.ts` | 45 | 1 |
+| `src/infrastructure/verifiers/circuit-breaker.ts` | 44 | 3 |
+| `src/infrastructure/verifiers/composite-statutory-verifier.ts` | 51 | 4 |
 | `src/infrastructure/verifiers/federal-register-verifier.ts` | 42 | 2 |
 | `src/infrastructure/verifiers/http-fetch-json.ts` | 21 | 1 |
 | `src/infrastructure/verifiers/nager-holiday-verifier.ts` | 36 | 2 |

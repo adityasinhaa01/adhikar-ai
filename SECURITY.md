@@ -2,6 +2,8 @@
 
 ## Threat Model & Defenses
 
+See the full STRIDE analysis in [docs/threat-model.md](docs/threat-model.md).
+
 AdhikarAI processes untrusted citizen-uploaded documents, audio, and free-text descriptions alongside external statutory APIs. The following defense-in-depth controls are enforced:
 
 1. **Magic-Byte Binary Signature Validation (`src/shared/validation/magic-bytes.ts`)**
@@ -19,8 +21,8 @@ AdhikarAI processes untrusted citizen-uploaded documents, audio, and free-text d
    - Sliding-window rate limiter returning HTTP `429` with `Retry-After` seconds.
    - Strict Zod schema validation (HTTP `400`).
 
-4. **HTTP Security Headers (`next.config.ts`)**
-   - Enforces `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy`.
+4. **HTTP Security Headers (`next.config.ts` & `/api/health`)**
+   - Enforces `Content-Security-Policy`, `Strict-Transport-Security`, `Cross-Origin-Opener-Policy: same-origin`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and `Cache-Control: no-store` on `/api/health`.
 
 5. **PII Redaction & Secret Scanning (`src/shared/utilities/redacting-logger.ts`, `scripts/check-secrets.mjs`)**
    - Emails, phone numbers, SSNs, and API keys (`AIza...`, `GEMINI_API_KEY=...`) are redacted before structured JSON logging.
