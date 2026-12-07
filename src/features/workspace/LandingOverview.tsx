@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowDown, MessageSquare } from "lucide-react";
+import { HeroEditorialArt } from "@/features/workspace/HeroEditorialArt";
 
 interface LandingOverviewProps {
   readonly onCompileNow: () => void;
@@ -41,34 +42,12 @@ function HeroLeftColumn({ onCompileNow, onOpenChatbot }: LandingOverviewProps) {
   );
 }
 
-function HeroShowcaseCard() {
-  return (
-    <div aria-hidden="true" className="relative hidden rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] lg:block">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono-code rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11px] font-bold">GEMINI 3.5 FLASH-LITE</span>
-        <span className="font-mono-code rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent-warm)]">WCAG 2.2 AA</span>
-      </div>
-      <div className="space-y-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
-        <p className="font-mono-code text-xs font-bold text-[var(--accent-warm)]">7 C.F.R. § 273.15 · Verified</p>
-        <p className="text-lg font-extrabold">Deadline: 10 Business Days</p>
-        <div className="grid grid-cols-2 gap-2 text-sm">
-          <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5"><span className="block text-xs text-[var(--text-muted)]">Appeal Packet</span><span className="font-bold">Ready</span></div>
-          <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5"><span className="block text-xs text-[var(--text-muted)]">Evidence Gaps</span><span className="font-bold">1 Missing</span></div>
-        </div>
-      </div>
-      <div className="mt-4 flex justify-end">
-        <span className="font-mono-code rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] font-bold">HI / EN AUDIO</span>
-      </div>
-    </div>
-  );
-}
-
 export function LandingOverview({ onCompileNow, onOpenChatbot }: LandingOverviewProps) {
   return (
     <section aria-label="AdhikarAI Overview" className="no-print border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-[34px]">
       <div className="workspace-shell hero-grid">
         <HeroLeftColumn onCompileNow={onCompileNow} onOpenChatbot={onOpenChatbot} />
-        <HeroShowcaseCard />
+        <HeroEditorialArt />
       </div>
     </section>
   );
