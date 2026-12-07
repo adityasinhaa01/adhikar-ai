@@ -41,6 +41,12 @@ npm run test:a11y
 node scripts/generate-audit-reports.mjs
 ```
 
+## Run with Docker
+
+```bash
+GEMINI_API_KEY=your_key_here docker compose up --build
+```
+
 ## Documentation & Audit Artifacts
 
 - [CODE_QUALITY.md](CODE_QUALITY.md) & [code-quality-report.json](code-quality-report.json)
