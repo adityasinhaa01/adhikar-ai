@@ -183,4 +183,4 @@ The application will be live at `http://localhost:3000` with automated health ch
 ## 7. Audit Artifacts & Documentation
 
 * **Quality & Testing Reports:** [CODE_QUALITY.md](CODE_QUALITY.md) · [code-quality-report.json](code-quality-report.json) · [TESTING.md](TESTING.md) · [testing-report.json](testing-report.json) · [SECURITY.md](SECURITY.md)
-* **Engineering Specifications:** [docs/architecture.md](docs/architecture.md) · [docs/security.md](docs/security.md) · [docs/testing.md](docs/testing.md) · [docs/accessibility.md](docs/accessibility.md) · [docs/requirements-traceability.md](docs/requirements-traceability.md)
+* **Engineering Specifications:** [docs/architecture.md](docs/architecture.md) · [docs/security.md](docs/security.md) · [docs/testing.md](docs/testing.md) · [docs/accessibility.md](docs/accessibility.md) · [docs/performance.md](docs/performance.md) · [docs/requirements-traceability.md](docs/requirements-traceability.md)

@@ -22,7 +22,8 @@
     "test:mutation": "stryker run",
     "test:e2e": "playwright test tests/e2e",
     "test:a11y": "playwright test tests/accessibility",
-    "verify": "npm run lint && npm run typecheck && npm run check:architecture && npm run check:unused && npm run check:duplication && npm run check:complexity && npm run security:check && npm run test:coverage && npm run build"
+    "verify": "npm run lint && npm run typecheck && npm run check:architecture && npm run check:unused && npm run check:duplication && npm run check:complexity && npm run security:check && npm run test:coverage && npm run build",
+    "benchmark": "node scripts/benchmark-pipeline.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.30.0",
