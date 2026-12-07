@@ -69,11 +69,15 @@
   border-width: 2px;
 }
 
+html {
+  font-size: 90%;
+}
+
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
 }
 

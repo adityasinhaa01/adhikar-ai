@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Contrast, MessageSquare, Moon, Scale, Sun } from "lucide-react";
+import { Contrast, Menu, MessageSquare, Moon, Scale, Sun, X } from "lucide-react";
 import { ActionPlanView } from "@/features/action-compiler/ActionPlanView";
 import { ClarificationChatPanel } from "@/features/action-compiler/ClarificationChatPanel";
 import { getDemoScenarios } from "@/features/notice-capture/demo-scenarios";
@@ -15,9 +15,10 @@ function WorkspaceHeader(props: {
   readonly onToggleColorMode: () => void;
   readonly onToggleContrast: () => void;
 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-4">
-      <div className="workspace-shell flex flex-wrap items-center justify-between gap-4">
+      <div className="workspace-shell flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Scale className="h-6 w-6 text-[var(--accent-terracotta)]" aria-hidden="true" />
           <div>
@@ -25,7 +26,10 @@ function WorkspaceHeader(props: {
             <p className="text-sm text-[var(--text-muted)]">Statutory Notice, Benefit Denial &amp; Civic Rights Action Compiler</p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
+        <button type="button" onClick={() => setMenuOpen((prev) => !prev)} aria-expanded={menuOpen} aria-controls="workspace-theme-menu" aria-label={menuOpen ? "Close theme menu" : "Open theme menu"} className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm font-semibold md:hidden">
+          {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+        </button>
+        <div id="workspace-theme-menu" className={`${menuOpen ? "flex w-full flex-col pt-1 md:w-auto md:flex-row md:pt-0" : "hidden md:flex"} flex-wrap items-stretch gap-2.5 md:items-center`}>
           <button type="button" onClick={props.onToggleColorMode} aria-label={props.colorMode === "dark" ? "Light Mode — Toggle Light or Dark Theme" : "Dark Mode — Toggle Light or Dark Theme"} aria-pressed={props.colorMode === "dark"} className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-[0.95rem] font-semibold transition hover:border-[var(--accent-terracotta)]">
             {props.colorMode === "dark" ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
             <span>{props.colorMode === "dark" ? "Light Mode" : "Dark Mode"}</span>

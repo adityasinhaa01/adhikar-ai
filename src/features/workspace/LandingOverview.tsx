@@ -43,7 +43,7 @@ function HeroLeftColumn({ onCompileNow, onOpenChatbot }: LandingOverviewProps) {
 
 function HeroShowcaseCard() {
   return (
-    <div aria-hidden="true" className="relative rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)]">
+    <div aria-hidden="true" className="relative hidden rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-card)] lg:block">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <span className="font-mono-code rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11px] font-bold">GEMINI 3.5 FLASH-LITE</span>
         <span className="font-mono-code rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent-warm)]">WCAG 2.2 AA</span>
