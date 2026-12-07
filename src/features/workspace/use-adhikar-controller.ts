@@ -1,0 +1,45 @@
+"use client";
+
+import { useState } from "react";
+import type { CompiledAdhikarPlan } from "@/domain/models/adhikar-types";
+import type { AttachmentInput } from "@/shared/validation/compile-schemas";
+import type { DemoScenario } from "@/features/notice-capture/demo-scenarios";
+import { postCompileRequest } from "@/features/workspace/compile-api-client";
+
+export function useAdhikarController() {
+  const [citizenText, setCitizenText] = useState("");
+  const [locationContext, setLocationContext] = useState("");
+  const [attachments, setAttachments] = useState<readonly AttachmentInput[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [plan, setPlan] = useState<CompiledAdhikarPlan | null>(null);
+  const [cached, setCached] = useState(false);
+  const [colorMode, setColorMode] = useState<"light" | "dark">("light");
+  const [highContrast, setHighContrast] = useState(false);
+
+  async function runCompile(textToCompile: string): Promise<void> {
+    setLoading(true);
+    setError(null);
+    try {
+      const result = await postCompileRequest({ citizenText: textToCompile, locationContext, attachments });
+      setPlan(result.plan);
+      setCached(result.cached);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to compile action plan.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return {
+    citizenText, locationContext, attachments, loading, error, plan, cached, colorMode, highContrast,
+    setCitizenText, setLocationContext,
+    submitNotice: () => runCompile(citizenText),
+    recompileWithDocument: (doc: string) => { const u = `${citizenText}\nAttached: ${doc}.`; setCitizenText(u); return runCompile(u); },
+    addAttachments: (items: readonly AttachmentInput[]) => setAttachments((prev) => [...prev, ...items].slice(0, 3)),
+    removeAttachment: (index: number) => setAttachments((prev) => prev.filter((_, idx) => idx !== index)),
+    selectScenario: (s: DemoScenario) => { setCitizenText(s.citizenText); setLocationContext(s.locationContext); setError(null); },
+    toggleColorMode: () => setColorMode((prev) => (prev === "light" ? "dark" : "light")),
+    toggleHighContrast: () => setHighContrast((prev) => !prev),
+  };
+}

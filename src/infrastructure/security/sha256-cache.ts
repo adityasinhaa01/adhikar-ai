@@ -1,0 +1,50 @@
+import crypto from "node:crypto";
+
+interface CacheEntry<T> {
+  readonly value: T;
+  readonly expiresAtMs: number;
+}
+
+export class Sha256TtlCache<T> {
+  private readonly maxEntries: number;
+  private readonly ttlMs: number;
+  private readonly store = new Map<string, CacheEntry<T>>();
+
+  public constructor(maxEntries: number, ttlMs: number) {
+    this.maxEntries = maxEntries;
+    this.ttlMs = ttlMs;
+  }
+
+  public static computeDigest(parts: readonly string[]): string {
+    const hash = crypto.createHash("sha256");
+    for (const part of parts) {
+      hash.update(part);
+      hash.update("\u0000");
+    }
+    return hash.digest("hex");
+  }
+
+  public get(key: string, nowMs = Date.now()): T | undefined {
+    const entry = this.store.get(key);
+    if (!entry) return undefined;
+    if (nowMs >= entry.expiresAtMs) {
+      this.store.delete(key);
+      return undefined;
+    }
+    this.store.delete(key);
+    this.store.set(key, entry);
+    return entry.value;
+  }
+
+  public set(key: string, value: T, nowMs = Date.now()): void {
+    if (this.store.has(key)) {
+      this.store.delete(key);
+    } else if (this.store.size >= this.maxEntries) {
+      const oldestKey = this.store.keys().next().value;
+      if (oldestKey !== undefined) {
+        this.store.delete(oldestKey);
+      }
+    }
+    this.store.set(key, { value, expiresAtMs: nowMs + this.ttlMs });
+  }
+}

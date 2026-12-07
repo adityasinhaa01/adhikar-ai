@@ -1,0 +1,65 @@
+{
+  "generatedAtIso": "2026-12-07T14:11:58.526Z",
+  "coverage": {
+    "provider": "@vitest/coverage-v8",
+    "statementsPct": 100,
+    "branchesPct": 98.69,
+    "functionsPct": 100,
+    "linesPct": 100
+  },
+  "mutation": {
+    "tool": "@stryker-mutator/core",
+    "scope": "src/domain/**/*.ts",
+    "killed": 501,
+    "timeout": 7,
+    "survived": 0,
+    "noCoverage": 0,
+    "ignored": 0,
+    "totalEvaluated": 508,
+    "scorePct": 100,
+    "perFile": {
+      "src/domain/policies/appeal-packet-compiler.ts": {
+        "killed": 101,
+        "timeout": 0,
+        "survived": 0,
+        "noCoverage": 0,
+        "scorePct": 100
+      },
+      "src/domain/policies/deadline-calculator.ts": {
+        "killed": 86,
+        "timeout": 7,
+        "survived": 0,
+        "noCoverage": 0,
+        "scorePct": 100
+      },
+      "src/domain/policies/evidence-gap-solver.ts": {
+        "killed": 52,
+        "timeout": 0,
+        "survived": 0,
+        "noCoverage": 0,
+        "scorePct": 100
+      },
+      "src/domain/policies/offline-fallback-extractor.ts": {
+        "killed": 150,
+        "timeout": 0,
+        "survived": 0,
+        "noCoverage": 0,
+        "scorePct": 100
+      },
+      "src/domain/policies/urgency-classifier.ts": {
+        "killed": 58,
+        "timeout": 0,
+        "survived": 0,
+        "noCoverage": 0,
+        "scorePct": 100
+      },
+      "src/domain/sanitization/input-sanitizer.ts": {
+        "killed": 54,
+        "timeout": 0,
+        "survived": 0,
+        "noCoverage": 0,
+        "scorePct": 100
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "adhikar-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WCAG 2.2 AA accessible multimodal Statutory Notice, Benefit Denial & Civic Rights Action Compiler powered by @google/genai",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "check:architecture": "depcruise src --config .dependency-cruiser.cjs",
+    "check:unused": "knip",
+    "check:duplication": "jscpd src --min-lines 4 --min-tokens 40 --threshold 0 --reporters console",
+    "check:complexity": "node scripts/check-complexity.mjs",
+    "security:check": "node scripts/check-secrets.mjs",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:mutation": "stryker run",
+    "test:e2e": "playwright test tests/e2e",
+    "test:a11y": "playwright test tests/accessibility",
+    "verify": "npm run lint && npm run typecheck && npm run check:architecture && npm run check:unused && npm run check:duplication && npm run check:complexity && npm run security:check && npm run test:coverage && npm run build"
+  },
+  "dependencies": {
+    "@google/genai": "^1.30.0",
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.52.0",
+    "@stryker-mutator/core": "^9.0.1",
+    "@stryker-mutator/vitest-runner": "^9.0.1",
+    "@tailwindcss/postcss": "^4.1.8",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@vitest/coverage-v8": "^3.2.1",
+    "dependency-cruiser": "^16.10.2",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "^15.3.3",
+    "jscpd": "^4.0.5",
+    "jsdom": "^26.1.0",
+    "knip": "^5.58.0",
+    "prettier": "^3.5.3",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.33.1",
+    "vitest": "^3.2.1"
+  }
+}

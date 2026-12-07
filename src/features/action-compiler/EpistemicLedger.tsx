@@ -1,0 +1,76 @@
+"use client";
+
+import { useState } from "react";
+import type { EpistemicClaim, EvidenceOrigin } from "@/domain/models/adhikar-types";
+
+type FilterTab = "ALL" | "VERIFIED_STATUTE_API" | "DOCUMENT_EXTRACTED" | "MISSING_REQUIRED";
+
+const TABS: ReadonlyArray<{ readonly id: FilterTab; readonly label: string }> = [
+  { id: "ALL", label: "All Claims" },
+  { id: "VERIFIED_STATUTE_API", label: "Verified Statutes" },
+  { id: "DOCUMENT_EXTRACTED", label: "Document Extracted" },
+  { id: "MISSING_REQUIRED", label: "Missing Required" },
+];
+
+function matchesTab(origin: EvidenceOrigin, tab: FilterTab): boolean {
+  return tab === "ALL" || origin === tab;
+}
+
+function ClaimFilterTabs(props: {
+  readonly activeTab: FilterTab;
+  readonly onSelect: (tab: FilterTab) => void;
+}) {
+  return (
+    <div role="tablist" aria-label="Filter claims by source" className="flex flex-wrap gap-1.5">
+      {TABS.map((tab) => (
+        <button
+          key={tab.id}
+          type="button"
+          role="tab"
+          aria-selected={props.activeTab === tab.id}
+          onClick={() => props.onSelect(tab.id)}
+          className={`rounded border px-2.5 py-1 text-xs font-semibold ${
+            props.activeTab === tab.id ? "border-current bg-current/15" : "border-current/25 opacity-80"
+          }`}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function EpistemicLedger({
+  claims,
+  heading,
+}: {
+  readonly claims: readonly EpistemicClaim[];
+  readonly heading: string;
+}) {
+  const [activeTab, setActiveTab] = useState<FilterTab>("ALL");
+  const filtered = claims.filter((claim) => matchesTab(claim.origin, activeTab));
+
+  return (
+    <section aria-labelledby="ledger-heading" className="space-y-4 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-7 py-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 id="ledger-heading" className="text-[1.2rem] font-bold">{heading}</h3>
+        <ClaimFilterTabs activeTab={activeTab} onSelect={setActiveTab} />
+      </div>
+      {filtered.length === 0 ? (
+        <p className="text-base text-[var(--text-muted)]">No claims match this provenance filter.</p>
+      ) : (
+        <ul className="space-y-2.5">
+          {filtered.map((claim) => (
+            <li key={claim.id} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 text-base">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono-code rounded border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-bold text-[var(--accent-warm)]">{claim.origin}</span>
+                <span className="font-mono-code text-[var(--text-muted)]">{claim.citation}</span>
+              </div>
+              <p className="mt-1.5">{claim.statement}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}

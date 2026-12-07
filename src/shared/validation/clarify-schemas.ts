@@ -1,0 +1,67 @@
+import { z } from "zod";
+
+const ClaimSchema = z.object({
+  id: z.string(),
+  origin: z.enum([
+    "VERIFIED_STATUTE_API",
+    "DOCUMENT_EXTRACTED",
+    "USER_REPORTED",
+    "POLICY_INFERRED",
+    "MISSING_REQUIRED",
+  ]),
+  statement: z.string(),
+  citation: z.string(),
+});
+
+const CompiledPlanSchema = z.object({
+  planId: z.string().min(1),
+  generatedAtIso: z.string(),
+  urgency: z.enum(["CRITICAL", "HIGH", "MODERATE", "LOW", "UNKNOWN"]),
+  extractorMode: z.enum(["GEMINI_LIVE", "DETERMINISTIC_FALLBACK"]),
+  deadlineSummary: z.object({
+    noticeDateIso: z.string().nullable(),
+    computedDeadlineIso: z.string().nullable(),
+    daysRemaining: z.number().nullable(),
+    isExpired: z.boolean(),
+    goodCauseEligible: z.boolean(),
+    holidaysApplied: z.array(z.string()),
+    ruleApplied: z.string(),
+  }),
+  documentGap: z.object({
+    requiredDocuments: z.array(z.string()),
+    verifiedPresent: z.array(z.string()),
+    missingDocuments: z.array(z.string()),
+  }),
+  claims: z.array(ClaimSchema),
+  actions: z.array(
+    z.object({
+      stepNumber: z.number(),
+      title: z.string(),
+      instruction: z.string(),
+      deadlineIso: z.string().nullable(),
+      requiresHumanSignOff: z.boolean(),
+    }),
+  ),
+  formalAppealDraft: z.string(),
+  safetyDisclaimer: z.string(),
+});
+
+export const ClarifyHistoryTurnSchema = z.object({
+  role: z.enum(["user", "assistant"]),
+  text: z.string().trim().min(1).max(2000),
+});
+
+export const ClarifyRequestSchema = z.object({
+  plan: CompiledPlanSchema,
+  question: z.string().trim().min(3).max(1000),
+  history: z.array(ClarifyHistoryTurnSchema).max(12).default([]),
+});
+
+export const ClarifyResponseSchema = z.object({
+  answer: z.string().min(1),
+  suggestedDocumentToAdd: z.string().nullable(),
+  groundedCitations: z.array(z.string()),
+});
+
+export type ClarifyResponseOutput = z.infer<typeof ClarifyResponseSchema>;
+export type ClarifyHistoryTurn = z.infer<typeof ClarifyHistoryTurnSchema>;

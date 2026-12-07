@@ -1,0 +1,31 @@
+{
+  "generatedAtIso": "2026-12-07T14:11:58.526Z",
+  "architecture": {
+    "tool": "dependency-cruiser",
+    "violations": 0
+  },
+  "duplication": {
+    "tool": "jscpd",
+    "duplicatedLinesPct": 0,
+    "clonesFound": 0
+  },
+  "unused": {
+    "tool": "knip",
+    "unusedFiles": 0,
+    "unusedExports": 0,
+    "unusedDependencies": 0
+  },
+  "complexity": {
+    "maxLinesPerFile": 180,
+    "maxLinesPerFunction": 40,
+    "maxCyclomaticComplexity": 8,
+    "maxNestingDepth": 3,
+    "violations": 0
+  },
+  "security": {
+    "secretScanFindings": 0,
+    "magicByteValidation": true,
+    "promptInjectionFencing": true,
+    "piiRedactingLogger": true
+  }
+}

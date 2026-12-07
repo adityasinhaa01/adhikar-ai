@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/app/**/page.tsx",
+    "src/app/**/layout.tsx",
+    "src/app/**/route.ts",
+    "scripts/*.mjs",
+    "tests/**/*.ts",
+    "tests/**/*.tsx"
+  ],
+  "project": ["src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}", "scripts/**/*.mjs"],
+  "ignoreDependencies": [
+    "tailwindcss",
+    "eslint-config-next",
+    "prettier",
+    "@eslint/js",
+    "postcss",
+    "@stryker-mutator/api"
+  ]
+}
