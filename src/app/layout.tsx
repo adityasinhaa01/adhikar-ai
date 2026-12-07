@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import type { JSX, ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "WCAG 2.2 AA accessible multimodal statutory notice, benefit denial, and civic rights action compiler.",
 };
 
-export default function RootLayout({ children }: { readonly children: ReactNode }) {
+export default function RootLayout({ children }: { readonly children: ReactNode }): JSX.Element {
   return (
     <html lang="en">
       <body className="antialiased">{children}</body>

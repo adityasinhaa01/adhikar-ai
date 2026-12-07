@@ -34,6 +34,7 @@ function matchesMimeSignature(buf: Buffer, mimeType: SupportedMimeType): boolean
   return SIGNATURE_MATCHERS[mimeType](buf);
 }
 
+/** Decodes base64 attachment data and verifies its leading binary magic-byte signature against its MIME type. */
 export function assertValidMagicBytes(base64Data: string, mimeType: SupportedMimeType): Buffer {
   const cleaned = base64Data.replace(/^data:[^;]+;base64,/, "").trim();
   const buffer = Buffer.from(cleaned, "base64");

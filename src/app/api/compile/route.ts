@@ -22,6 +22,7 @@ function buildCacheKey(payload: CompileRequestInput): string {
   return Sha256TtlCache.computeDigest([normalizedText, location, ...attachmentDigests]);
 }
 
+/** Handles `POST /api/compile` with origin/rate/magic-byte guards, SHA-256 caching, and neuro-symbolic compilation. */
 export async function POST(request: Request): Promise<NextResponse> {
   try {
     const services = getRuntimeServices();

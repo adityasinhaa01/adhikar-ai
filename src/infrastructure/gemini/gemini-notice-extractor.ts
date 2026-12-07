@@ -32,6 +32,7 @@ function toInlineParts(input: NoticeExtractionInput): Part[] {
   return parts;
 }
 
+/** Multimodal notice extractor powered by `@google/genai` with deterministic offline fallback. */
 export class GeminiNoticeExtractor implements NoticeExtractorPort {
   private readonly apiKey?: string | undefined;
   private readonly model: string;

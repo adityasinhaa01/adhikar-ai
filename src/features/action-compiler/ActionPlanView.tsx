@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type JSX } from "react";
 import { ExternalLink } from "lucide-react";
 import type { CompiledActionStep, CompiledAdhikarPlan } from "@/domain/models/adhikar-types";
 import { SectionTabsBar, StatusBanner, type SectionTab } from "@/features/action-compiler/ActionPlanTabs";
@@ -55,7 +55,7 @@ function LegalAidLocatorCard(props: { readonly heading: string; readonly locatio
   );
 }
 
-export function ActionPlanView({ plan, cached, locationContext, onRecompileWithDocument, chatOpenSignal }: ActionPlanViewProps) {
+export function ActionPlanView({ plan, cached, locationContext, onRecompileWithDocument, chatOpenSignal }: ActionPlanViewProps): JSX.Element {
   const [speaking, setSpeaking] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [lang, setLang] = useState<ActionPlanLanguage>("en");

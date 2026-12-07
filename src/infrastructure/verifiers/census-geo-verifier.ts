@@ -14,6 +14,7 @@ const CensusGeoSchema = z.object({
   }),
 });
 
+/** Queries the US Census Geocoder API to normalize a citizen's address or jurisdiction context. */
 export async function fetchCensusJurisdiction(
   locationContext?: string,
 ): Promise<readonly VerifiedStatuteRecord[]> {

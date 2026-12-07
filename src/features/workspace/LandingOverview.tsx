@@ -1,5 +1,6 @@
 "use client";
 
+import type { JSX } from "react";
 import { ArrowDown, MessageSquare } from "lucide-react";
 import { HeroEditorialArt } from "@/features/workspace/HeroEditorialArt";
 
@@ -42,7 +43,7 @@ function HeroLeftColumn({ onCompileNow, onOpenChatbot }: LandingOverviewProps) {
   );
 }
 
-export function LandingOverview({ onCompileNow, onOpenChatbot }: LandingOverviewProps) {
+export function LandingOverview({ onCompileNow, onOpenChatbot }: LandingOverviewProps): JSX.Element {
   return (
     <section aria-label="AdhikarAI Overview" className="no-print border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-[34px]">
       <div className="workspace-shell hero-grid">

@@ -46,22 +46,27 @@ const CompiledPlanSchema = z.object({
   safetyDisclaimer: z.string(),
 });
 
+/** Zod schema for a single user or assistant turn in clarification history. */
 export const ClarifyHistoryTurnSchema = z.object({
   role: z.enum(["user", "assistant"]),
   text: z.string().trim().min(1).max(2000),
 });
 
+/** Zod schema validating `POST /api/clarify` request payloads. */
 export const ClarifyRequestSchema = z.object({
   plan: CompiledPlanSchema,
   question: z.string().trim().min(3).max(1000),
   history: z.array(ClarifyHistoryTurnSchema).max(12).default([]),
 });
 
+/** Zod schema validating grounded clarification assistant responses. */
 export const ClarifyResponseSchema = z.object({
   answer: z.string().min(1),
   suggestedDocumentToAdd: z.string().nullable(),
   groundedCitations: z.array(z.string()),
 });
 
+/** Validated clarification response type inferred from {@link ClarifyResponseSchema}. */
 export type ClarifyResponseOutput = z.infer<typeof ClarifyResponseSchema>;
+/** Validated conversation history turn type inferred from {@link ClarifyHistoryTurnSchema}. */
 export type ClarifyHistoryTurn = z.infer<typeof ClarifyHistoryTurnSchema>;

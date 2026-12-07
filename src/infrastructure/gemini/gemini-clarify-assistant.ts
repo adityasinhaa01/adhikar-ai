@@ -89,6 +89,7 @@ function buildOfflineClarification(plan: CompiledAdhikarPlan, question: string):
   };
 }
 
+/** Grounded follow-up Q&A assistant backed by Gemini 3.5 Flash-Lite with deterministic fallback. */
 export class GeminiClarifyAssistant implements ClarifyAssistantPort {
   private readonly apiKey?: string | undefined;
   private readonly model: string;

@@ -19,6 +19,7 @@ interface RuntimeServices {
 
 let cachedServices: RuntimeServices | null = null;
 
+/** Returns the lazily initialized runtime service container (extractor, verifier, limiter, cache, clarifier). */
 export function getRuntimeServices(): RuntimeServices {
   if (cachedServices) return cachedServices;
   const env = getEnv();
@@ -32,6 +33,7 @@ export function getRuntimeServices(): RuntimeServices {
   return cachedServices;
 }
 
+/** Clears the cached runtime service container so tests can reinitialize with fresh mocks/env. */
 export function resetRuntimeServicesForTest(): void {
   cachedServices = null;
 }

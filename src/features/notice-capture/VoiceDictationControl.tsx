@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type JSX } from "react";
 import { Mic, MicOff } from "lucide-react";
 
 interface SpeechRecognitionEventLike {
@@ -46,7 +46,7 @@ function createRecognitionInstance(
   return instance;
 }
 
-export function VoiceDictationControl({ onTranscript }: { readonly onTranscript: (text: string) => void }) {
+export function VoiceDictationControl({ onTranscript }: { readonly onTranscript: (text: string) => void }): JSX.Element {
   const [supported, setSupported] = useState(false);
   const [listening, setListening] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);

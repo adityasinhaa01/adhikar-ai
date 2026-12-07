@@ -6,7 +6,28 @@ import type { AttachmentInput } from "@/shared/validation/compile-schemas";
 import type { DemoScenario } from "@/features/notice-capture/demo-scenarios";
 import { postCompileRequest } from "@/features/workspace/compile-api-client";
 
-export function useAdhikarController() {
+interface AdhikarController {
+  readonly citizenText: string;
+  readonly locationContext: string;
+  readonly attachments: readonly AttachmentInput[];
+  readonly loading: boolean;
+  readonly error: string | null;
+  readonly plan: CompiledAdhikarPlan | null;
+  readonly cached: boolean;
+  readonly colorMode: "light" | "dark";
+  readonly highContrast: boolean;
+  readonly setCitizenText: (text: string) => void;
+  readonly setLocationContext: (loc: string) => void;
+  readonly submitNotice: () => Promise<void>;
+  readonly recompileWithDocument: (doc: string) => Promise<void>;
+  readonly addAttachments: (items: readonly AttachmentInput[]) => void;
+  readonly removeAttachment: (index: number) => void;
+  readonly selectScenario: (s: DemoScenario) => void;
+  readonly toggleColorMode: () => void;
+  readonly toggleHighContrast: () => void;
+}
+
+export function useAdhikarController(): AdhikarController {
   const [citizenText, setCitizenText] = useState("");
   const [locationContext, setLocationContext] = useState("");
   const [attachments, setAttachments] = useState<readonly AttachmentInput[]>([]);

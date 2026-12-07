@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type JSX } from "react";
 import type { EpistemicClaim, EvidenceOrigin } from "@/domain/models/adhikar-types";
 
 type FilterTab = "ALL" | "VERIFIED_STATUTE_API" | "DOCUMENT_EXTRACTED" | "MISSING_REQUIRED";
@@ -46,7 +46,7 @@ export function EpistemicLedger({
 }: {
   readonly claims: readonly EpistemicClaim[];
   readonly heading: string;
-}) {
+}): JSX.Element {
   const [activeTab, setActiveTab] = useState<FilterTab>("ALL");
   const filtered = claims.filter((claim) => matchesTab(claim.origin, activeTab));
 

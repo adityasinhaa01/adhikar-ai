@@ -38,6 +38,7 @@ function buildCorsHeaders(request?: Request): Record<string, string> {
   };
 }
 
+/** Handles CORS `OPTIONS` preflight requests against `ALLOWED_ORIGINS`. */
 export function handleCorsPreflight(request: Request): NextResponse {
   try {
     enforceAllowedOrigin(request);
@@ -47,6 +48,7 @@ export function handleCorsPreflight(request: Request): NextResponse {
   }
 }
 
+/** Returns a JSON `NextResponse` with CORS headers attached for permitted origins. */
 export function jsonWithCors(request: Request, body: unknown, status = 200): NextResponse {
   return NextResponse.json(body, { status, headers: buildCorsHeaders(request) });
 }
@@ -57,6 +59,7 @@ function getClientKey(request: Request): string {
   return request.headers.get("origin") ?? "anonymous";
 }
 
+/** Enforces origin, rate-limit, and 14 MB payload guards before parsing and Zod-validating JSON. */
 export async function parseGuardedJsonBody<T>(
   request: Request,
   limiter: RateChecker,
@@ -100,6 +103,7 @@ async function parseValidatedJsonBody<T>(
   return validated.data;
 }
 
+/** Converts thrown `AppError` or unexpected errors into sanitized JSON responses with CORS headers. */
 export function handleRouteError(error: unknown, logContext: string, fallbackMessage: string, request?: Request): NextResponse {
   const cors = buildCorsHeaders(request);
   if (isAppError(error)) {

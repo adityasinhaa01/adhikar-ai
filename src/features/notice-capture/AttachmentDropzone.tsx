@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent, type JSX } from "react";
 import { Paperclip, X } from "lucide-react";
 import type { AttachmentInput } from "@/shared/validation/compile-schemas";
 import { MAX_ATTACHMENTS, validateAndEncodeFiles } from "@/features/notice-capture/attachment-helpers";
@@ -36,7 +36,7 @@ function AttachedFilesList(props: {
   );
 }
 
-export function AttachmentDropzone({ attachments, onAdd, onRemove }: AttachmentDropzoneProps) {
+export function AttachmentDropzone({ attachments, onAdd, onRemove }: AttachmentDropzoneProps): JSX.Element {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   async function handleFileChange(event: ChangeEvent<HTMLInputElement>): Promise<void> {

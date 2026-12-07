@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type JSX } from "react";
 import { Accessibility, MessageSquare } from "lucide-react";
 import { ActionPlanView } from "@/features/action-compiler/ActionPlanView";
 import { ClarificationChatPanel } from "@/features/action-compiler/ClarificationChatPanel";
@@ -54,10 +54,11 @@ function scrollAndFocus(elementId: string, focusId: string): void {
   document.getElementById(focusId)?.focus();
 }
 
-export function AdhikarWorkspace() {
+export function AdhikarWorkspace(): JSX.Element {
   const ctrl = useAdhikarController();
   const [chatOpenSignal, setChatOpenSignal] = useState(0);
   const theme = ctrl.highContrast ? "high-contrast" : ctrl.colorMode;
+  const firstDemo = getDemoScenarios()[0];
 
   function openChatbot(): void {
     setChatOpenSignal((n) => n + 1);
@@ -78,7 +79,7 @@ export function AdhikarWorkspace() {
           {ctrl.plan ? (
             <ActionPlanView plan={ctrl.plan} cached={ctrl.cached} locationContext={ctrl.locationContext} onRecompileWithDocument={ctrl.recompileWithDocument} chatOpenSignal={chatOpenSignal} />
           ) : (
-            <><EmptyActionPlaceholder /><ClarificationChatPanel plan={null} onRecompileWithDocument={ctrl.recompileWithDocument} onQuickStartDemo={() => ctrl.selectScenario(getDemoScenarios()[0]!)} openSignal={chatOpenSignal} /></>
+            <><EmptyActionPlaceholder /><ClarificationChatPanel plan={null} onRecompileWithDocument={ctrl.recompileWithDocument} onQuickStartDemo={firstDemo ? () => ctrl.selectScenario(firstDemo) : undefined} openSignal={chatOpenSignal} /></>
           )}
         </div>
       </main>

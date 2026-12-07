@@ -5,6 +5,7 @@ interface CacheEntry<T> {
   readonly expiresAtMs: number;
 }
 
+/** Content-addressed SHA-256 TTL deduplication cache with bounded FIFO eviction. */
 export class Sha256TtlCache<T> {
   private readonly maxEntries: number;
   private readonly ttlMs: number;

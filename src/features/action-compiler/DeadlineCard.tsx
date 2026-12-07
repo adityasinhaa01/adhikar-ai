@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import { CalendarClock, CalendarPlus } from "lucide-react";
 import type { CompiledAdhikarPlan } from "@/domain/models/adhikar-types";
 import { buildStatutoryDeadlineIcs } from "@/features/action-compiler/ics-calendar-builder";
@@ -19,7 +20,7 @@ function downloadIcsFile(plan: CompiledAdhikarPlan): void {
   URL.revokeObjectURL(url);
 }
 
-export function DeadlineCard({ plan, heading, downloadLabel }: DeadlineCardProps) {
+export function DeadlineCard({ plan, heading, downloadLabel }: DeadlineCardProps): JSX.Element {
   const deadline = plan.deadlineSummary;
   const tollingLabel = deadline.goodCauseEligible
     ? "Eligible (<= 30 days late)"

@@ -147,6 +147,11 @@ describe("Notice capture & workspace UI", () => {
     fireEvent.click(themeBtn);
     expect(themeBtn).toHaveAttribute("aria-pressed", "false");
 
+    const hcBtn = screen.getByRole("button", { name: /High-Contrast Theme/i });
+    fireEvent.click(hcBtn);
+    expect(screen.getByRole("button", { name: /Standard Theme/i })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: /Standard Theme/i }));
+
     fireEvent.click(screen.getByRole("button", { name: /Compile Your Notice Now/i }));
     expect(document.activeElement).toBe(screen.getByLabelText(/Notice Text or Citizen Description/i));
 

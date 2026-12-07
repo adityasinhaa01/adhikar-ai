@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type JSX } from "react";
 import { FileWarning, CheckCircle2 } from "lucide-react";
 import type { DocumentGapSummary } from "@/domain/models/adhikar-types";
 
@@ -53,7 +53,7 @@ function ReadinessProgressBar(props: {
   );
 }
 
-export function DocumentGapCard({ gap, heading, readinessPrefix }: DocumentGapCardProps) {
+export function DocumentGapCard({ gap, heading, readinessPrefix }: DocumentGapCardProps): JSX.Element {
   const [checkedDocs, setCheckedDocs] = useState<ReadonlySet<string>>(() => new Set());
   const totalCount = gap.requiredDocuments.length;
   const readyCount = Math.min(totalCount, gap.verifiedPresent.length + checkedDocs.size);

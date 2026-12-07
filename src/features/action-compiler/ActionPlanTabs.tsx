@@ -1,6 +1,7 @@
 "use client";
 
 import { FileCheck2, Languages, MessageSquare, Volume2, VolumeX } from "lucide-react";
+import type { JSX } from "react";
 import type { CompiledAdhikarPlan, UrgencyTier } from "@/domain/models/adhikar-types";
 import type { ActionPlanLanguage, BilingualLabels } from "@/features/action-compiler/bilingual-presenter";
 
@@ -25,7 +26,7 @@ interface StatusBannerProps {
   readonly onOpenExport: () => void;
 }
 
-export function StatusBanner(props: StatusBannerProps) {
+export function StatusBanner(props: StatusBannerProps): JSX.Element {
   const { plan, cached, lang, labels, speaking } = props;
   const deadlineText = plan.deadlineSummary.computedDeadlineIso
     ? `Action deadline: ${plan.deadlineSummary.computedDeadlineIso} (${plan.deadlineSummary.daysRemaining} days)`
@@ -57,7 +58,7 @@ export function StatusBanner(props: StatusBannerProps) {
   );
 }
 
-export function SectionTabsBar({ activeTab, onSelect }: { readonly activeTab: SectionTab; readonly onSelect: (t: SectionTab) => void }) {
+export function SectionTabsBar({ activeTab, onSelect }: { readonly activeTab: SectionTab; readonly onSelect: (t: SectionTab) => void }): JSX.Element {
   const tabs: ReadonlyArray<{ readonly id: SectionTab; readonly label: string; readonly hasChatIcon?: boolean }> = [
     { id: "plan", label: "Action Plan & Checklist" },
     { id: "chatbot", label: "Grounded Chatbot", hasChatIcon: true },

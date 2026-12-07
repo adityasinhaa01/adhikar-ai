@@ -1,5 +1,6 @@
 "use client";
 
+import type { JSX } from "react";
 import { Contrast, Moon, Scale, Sun } from "lucide-react";
 
 interface WorkspaceHeaderProps {
@@ -9,7 +10,7 @@ interface WorkspaceHeaderProps {
   readonly onToggleContrast: () => void;
 }
 
-export function WorkspaceHeader(props: WorkspaceHeaderProps) {
+export function WorkspaceHeader(props: WorkspaceHeaderProps): JSX.Element {
   return (
     <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-4">
       <div className="workspace-shell flex flex-wrap items-center justify-center gap-3 md:justify-between">

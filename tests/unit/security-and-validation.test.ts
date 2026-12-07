@@ -5,6 +5,7 @@ import { redactPii, redactingLogger } from "@/shared/utilities/redacting-logger"
 import { assertValidMagicBytes } from "@/shared/validation/magic-bytes";
 import { SlidingWindowLimiter } from "@/infrastructure/security/sliding-window-limiter";
 import { Sha256TtlCache } from "@/infrastructure/security/sha256-cache";
+import { postCompileRequest } from "@/features/workspace/compile-api-client";
 
 describe("AppError & Env", () => {
   it("constructs AppError with optional retryAfterSeconds", () => {
@@ -96,6 +97,20 @@ describe("SlidingWindowLimiter & Sha256TtlCache", () => {
     expect(blocked.allowed).toBe(false);
     expect(blocked.retryAfterSeconds).toBe(8);
     expect(limiter.check("ip1", 12_000).allowed).toBe(true);
+
+    const zeroLimiter = new SlidingWindowLimiter(0, 1000);
+    expect(zeroLimiter.check("ip2", 5000).allowed).toBe(false);
+  });
+
+  it("throws status fallback message when API error body lacks message", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(JSON.stringify({}), { status: 502 })),
+    );
+    await expect(
+      postCompileRequest({ citizenText: "Notice text 12345", locationContext: " ", attachments: [] }),
+    ).rejects.toThrow("Request failed with status 502");
+    vi.unstubAllGlobals();
   });
 
   it("evicts LRU entries and expires entries past TTL", () => {

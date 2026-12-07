@@ -1,13 +1,13 @@
 # Testing & Mutation Report
 
-Generated: 2026-12-07T19:15:14.871Z
+Generated: 2026-12-07T19:46:48.369Z
 
 ## 1. Vitest V8 Coverage Summary
 
 | Metric | Percentage | Threshold |
 |---|---:|---:|
 | Statements | 100% | >= 98.5% |
-| Branches | 98.7% | >= 98.5% |
+| Branches | 98.71% | >= 98.5% |
 | Functions | 99.5% | >= 98.5% |
 | Lines | 100% | >= 98.5% |
 
@@ -29,9 +29,9 @@ Generated: 2026-12-07T19:15:14.871Z
 | `src/features/action-compiler/ActionPlanTabs.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/ActionPlanView.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/AppealExportModal.tsx` | 100% | 93.75% | 100% | 100% |
-| `src/features/action-compiler/bilingual-presenter.ts` | 100% | 93.33% | 100% | 100% |
+| `src/features/action-compiler/bilingual-presenter.ts` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/ClarificationChatPanel.tsx` | 100% | 100% | 100% | 100% |
-| `src/features/action-compiler/ClarificationMessageList.tsx` | 100% | 100% | 100% | 100% |
+| `src/features/action-compiler/ClarificationMessageList.tsx` | 100% | 95.65% | 100% | 100% |
 | `src/features/action-compiler/DeadlineCard.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/DocumentGapCard.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/EpistemicLedger.tsx` | 100% | 100% | 100% | 100% |
@@ -42,8 +42,8 @@ Generated: 2026-12-07T19:15:14.871Z
 | `src/features/notice-capture/demo-scenarios.ts` | 100% | 100% | 100% | 100% |
 | `src/features/notice-capture/NoticeInputForm.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/notice-capture/VoiceDictationControl.tsx` | 100% | 100% | 100% | 100% |
-| `src/features/workspace/AdhikarWorkspace.tsx` | 100% | 96% | 100% | 100% |
-| `src/features/workspace/compile-api-client.ts` | 100% | 90% | 100% | 100% |
+| `src/features/workspace/AdhikarWorkspace.tsx` | 100% | 92.3% | 100% | 100% |
+| `src/features/workspace/compile-api-client.ts` | 100% | 90.9% | 100% | 100% |
 | `src/features/workspace/HeroEditorialArt.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/workspace/LandingOverview.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/workspace/use-adhikar-controller.ts` | 100% | 100% | 100% | 100% |
@@ -53,7 +53,7 @@ Generated: 2026-12-07T19:15:14.871Z
 | `src/infrastructure/gemini/gemini-clarify-assistant.ts` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/gemini/gemini-notice-extractor.ts` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/security/sha256-cache.ts` | 100% | 100% | 100% | 100% |
-| `src/infrastructure/security/sliding-window-limiter.ts` | 100% | 87.5% | 100% | 100% |
+| `src/infrastructure/security/sliding-window-limiter.ts` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/verifiers/census-geo-verifier.ts` | 100% | 88.88% | 100% | 100% |
 | `src/infrastructure/verifiers/circuit-breaker.ts` | 100% | 100% | 75% | 100% |
 | `src/infrastructure/verifiers/composite-statutory-verifier.ts` | 100% | 100% | 100% | 100% |

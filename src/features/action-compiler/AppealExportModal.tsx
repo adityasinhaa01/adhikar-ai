@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type JSX } from "react";
 import { Download, Printer, X } from "lucide-react";
 import type { CompiledAdhikarPlan } from "@/domain/models/adhikar-types";
 
@@ -42,7 +42,7 @@ function ExportActions(props: {
   );
 }
 
-export function AppealExportModal({ isOpen, plan, onClose }: AppealExportModalProps) {
+export function AppealExportModal({ isOpen, plan, onClose }: AppealExportModalProps): JSX.Element | null {
   const [confirmed, setConfirmed] = useState(false);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);

@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+/** Performs a timeout-bounded (`AbortSignal.timeout(4000)`) HTTP GET and parses a JSON response. */
 export async function httpFetchJson<T>(
   url: string,
   schema: z.ZodType<T>,

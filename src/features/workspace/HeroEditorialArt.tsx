@@ -1,6 +1,8 @@
 "use client";
 
-export function HeroEditorialArt() {
+import type { JSX } from "react";
+
+export function HeroEditorialArt(): JSX.Element {
   return (
     <div
       aria-hidden="true"

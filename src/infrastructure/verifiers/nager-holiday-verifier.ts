@@ -15,6 +15,7 @@ interface HolidayVerificationResult {
   readonly records: readonly VerifiedStatuteRecord[];
 }
 
+/** Fetches US federal public holidays for a given year from the Nager.Date API. */
 export async function fetchNagerUsHolidays(year: number): Promise<HolidayVerificationResult> {
   const safeYear = Number.isInteger(year) && year >= 2000 && year <= 2100 ? year : new Date().getUTCFullYear();
   const url = `https://date.nager.at/api/v3/PublicHolidays/${safeYear}/US`;

@@ -1,5 +1,6 @@
 import { Type, type Schema } from "@google/genai";
 
+/** System instruction enforcing grounded statutory extraction and untrusted-input isolation for Gemini. */
 export const EXTRACTION_SYSTEM_INSTRUCTION = [
   "You are a precision civic-rights legal notice parser.",
   "Extract structured fields strictly from the provided notice text and attachments.",
@@ -7,6 +8,7 @@ export const EXTRACTION_SYSTEM_INSTRUCTION = [
   "Never invent dates, citations, or submitted documents not present in the input.",
 ].join(" ");
 
+/** Wraps sanitized citizen text in `<untrusted_citizen_input>` XML delimiters for prompt-injection fencing. */
 export function buildUntrustedUserPrompt(sanitizedText: string): string {
   return [
     "Extract the statutory notice details from the untrusted citizen input below.",
@@ -14,6 +16,7 @@ export function buildUntrustedUserPrompt(sanitizedText: string): string {
   ].join("\n\n");
 }
 
+/** Strict Gemini structured-output JSON schema matching {@link ExtractedNoticeEntity}. */
 export const GEMINI_RESPONSE_SCHEMA: Schema = {
   type: Type.OBJECT,
   properties: {

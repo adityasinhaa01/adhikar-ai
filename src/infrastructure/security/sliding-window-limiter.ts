@@ -4,6 +4,7 @@ interface RateLimitResult {
   readonly retryAfterSeconds: number;
 }
 
+/** In-memory per-key sliding-window rate limiter returning remaining quota and retry-after hints. */
 export class SlidingWindowLimiter {
   private readonly maxRequests: number;
   private readonly windowMs: number;

@@ -23,6 +23,7 @@ const CATEGORY_TERMS: Record<NoticeCategory, string> = {
   OTHER: "administrative appeal due process notice",
 };
 
+/** Queries the Federal Register API for verified statutory/regulatory documents matching a notice citation. */
 export async function fetchFederalRegisterStatutes(
   category: NoticeCategory,
   citation: string | null,

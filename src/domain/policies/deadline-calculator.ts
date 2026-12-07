@@ -82,7 +82,9 @@ function emptyDeadlineSummary(noticeDateIso: string | null, ruleApplied: string)
   };
 }
 
-function hasValidWindow(input: DeadlineCalculationInput): boolean {
+function hasValidWindow(
+  input: DeadlineCalculationInput,
+): input is DeadlineCalculationInput & { readonly noticeDateIso: string; readonly responseWindowDays: number } {
   return (
     input.noticeDateIso !== null &&
     Number.isInteger(input.responseWindowDays) &&
@@ -96,7 +98,7 @@ export function calculateStatutoryDeadline(input: DeadlineCalculationInput): Dea
     return emptyDeadlineSummary(input.noticeDateIso, "INSUFFICIENT_DATE_OR_WINDOW");
   }
 
-  const startDate = parseUtcDate(input.noticeDateIso!);
+  const startDate = parseUtcDate(input.noticeDateIso);
   const todayDate = parseUtcDate(input.referenceTodayIso);
   if (!startDate || !todayDate) {
     return emptyDeadlineSummary(input.noticeDateIso, "INVALID_ISO_DATE_FORMAT");
@@ -104,7 +106,7 @@ export function calculateStatutoryDeadline(input: DeadlineCalculationInput): Dea
 
   const { deadlineDate, holidaysApplied } = computeDeadlineDate(
     startDate,
-    input.responseWindowDays!,
+    input.responseWindowDays,
     input.businessDaysOnly,
     new Set(input.holidayDatesIso),
   );

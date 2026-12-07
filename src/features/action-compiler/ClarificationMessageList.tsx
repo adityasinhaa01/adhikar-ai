@@ -1,6 +1,6 @@
 "use client";
 
-import type { FormEvent } from "react";
+import type { FormEvent, JSX } from "react";
 import { PlusCircle, Send } from "lucide-react";
 import type { ClarifyHistoryTurn } from "@/shared/validation/clarify-schemas";
 
@@ -29,7 +29,7 @@ function ChatMessageList(props: { readonly messages: readonly ChatMessage[]; rea
               <p className="font-mono-code mt-1 text-xs text-[var(--text-muted)]">Sources: {msg.groundedCitations.join(", ")}</p>
             ) : null}
             {msg.suggestedDocumentToAdd ? (
-              <button type="button" onClick={() => props.onAddDoc(msg.suggestedDocumentToAdd!)} className="mt-2 inline-flex items-center gap-1.5 rounded border border-[var(--accent-terracotta)] px-2.5 py-1 text-xs font-bold hover:bg-[var(--bg-surface)]">
+              <button type="button" onClick={() => props.onAddDoc(msg.suggestedDocumentToAdd ?? "")} className="mt-2 inline-flex items-center gap-1.5 rounded border border-[var(--accent-terracotta)] px-2.5 py-1 text-xs font-bold hover:bg-[var(--bg-surface)]">
                 <PlusCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 Add to My Gathered Documents &amp; Re-Compile
               </button>
@@ -51,7 +51,7 @@ interface ChatDrawerBodyProps {
   readonly onAddDoc: (doc: string) => void;
 }
 
-export function ChatDrawerBody(props: ChatDrawerBodyProps) {
+export function ChatDrawerBody(props: ChatDrawerBodyProps): JSX.Element {
   function handleSubmit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
     props.onAsk(props.question);

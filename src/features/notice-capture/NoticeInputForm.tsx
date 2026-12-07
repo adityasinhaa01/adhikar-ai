@@ -1,6 +1,6 @@
 "use client";
 
-import type { FormEvent } from "react";
+import type { FormEvent, JSX } from "react";
 import { ShieldCheck } from "lucide-react";
 import type { AttachmentInput } from "@/shared/validation/compile-schemas";
 import { AttachmentDropzone } from "@/features/notice-capture/AttachmentDropzone";
@@ -67,7 +67,7 @@ function NoticeTextFields(props: {
   );
 }
 
-export function NoticeInputForm(props: NoticeInputFormProps) {
+export function NoticeInputForm(props: NoticeInputFormProps): JSX.Element {
   function handleSubmit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
     props.onSubmit();

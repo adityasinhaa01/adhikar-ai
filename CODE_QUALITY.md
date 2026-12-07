@@ -1,6 +1,6 @@
 # Code Quality Report
 
-Generated: 2026-12-07T19:15:14.871Z
+Generated: 2026-12-07T19:46:48.369Z
 
 ## Static Analysis & Quality Gates
 
@@ -18,28 +18,28 @@ Total source files analyzed: **57**
 
 | File | Lines | Functions |
 |---|---:|---:|
-| `src/app/api/clarify/route.ts` | 36 | 1 |
-| `src/app/api/compile/route.ts` | 50 | 3 |
-| `src/app/api/health/route.ts` | 16 | 1 |
+| `src/app/api/clarify/route.ts` | 37 | 1 |
+| `src/app/api/compile/route.ts` | 51 | 3 |
+| `src/app/api/health/route.ts` | 17 | 1 |
 | `src/app/layout.tsx` | 18 | 1 |
-| `src/app/page.tsx` | 6 | 1 |
+| `src/app/page.tsx` | 7 | 1 |
 | `src/application/ports/clarify-assistant-port.ts` | 15 | 0 |
 | `src/application/ports/notice-extractor-port.ts` | 20 | 0 |
 | `src/application/ports/statutory-verifier-port.ts` | 21 | 0 |
 | `src/application/use-cases/compile-adhikar-plan.ts` | 74 | 2 |
 | `src/domain/models/adhikar-types.ts` | 91 | 0 |
 | `src/domain/policies/appeal-packet-compiler.ts` | 156 | 8 |
-| `src/domain/policies/deadline-calculator.ts` | 126 | 9 |
+| `src/domain/policies/deadline-calculator.ts` | 128 | 9 |
 | `src/domain/policies/evidence-gap-solver.ts` | 75 | 5 |
 | `src/domain/policies/offline-fallback-extractor.ts` | 77 | 8 |
 | `src/domain/policies/urgency-classifier.ts` | 30 | 5 |
 | `src/domain/sanitization/input-sanitizer.ts` | 38 | 1 |
-| `src/features/action-compiler/ActionPlanTabs.tsx` | 86 | 4 |
+| `src/features/action-compiler/ActionPlanTabs.tsx` | 87 | 4 |
 | `src/features/action-compiler/ActionPlanView.tsx` | 97 | 13 |
 | `src/features/action-compiler/AppealExportModal.tsx` | 84 | 10 |
 | `src/features/action-compiler/ClarificationChatPanel.tsx` | 73 | 9 |
 | `src/features/action-compiler/ClarificationMessageList.tsx` | 81 | 8 |
-| `src/features/action-compiler/DeadlineCard.tsx` | 59 | 3 |
+| `src/features/action-compiler/DeadlineCard.tsx` | 60 | 3 |
 | `src/features/action-compiler/DocumentGapCard.tsx` | 95 | 9 |
 | `src/features/action-compiler/EpistemicLedger.tsx` | 77 | 7 |
 | `src/features/action-compiler/bilingual-presenter.ts` | 81 | 3 |
@@ -50,28 +50,28 @@ Total source files analyzed: **57**
 | `src/features/notice-capture/VoiceDictationControl.tsx` | 88 | 8 |
 | `src/features/notice-capture/attachment-helpers.ts` | 53 | 6 |
 | `src/features/notice-capture/demo-scenarios.ts` | 39 | 2 |
-| `src/features/workspace/AdhikarWorkspace.tsx` | 95 | 14 |
-| `src/features/workspace/HeroEditorialArt.tsx` | 14 | 1 |
-| `src/features/workspace/LandingOverview.tsx` | 55 | 2 |
-| `src/features/workspace/WorkspaceHeader.tsx` | 37 | 1 |
+| `src/features/workspace/AdhikarWorkspace.tsx` | 96 | 14 |
+| `src/features/workspace/HeroEditorialArt.tsx` | 16 | 1 |
+| `src/features/workspace/LandingOverview.tsx` | 56 | 2 |
+| `src/features/workspace/WorkspaceHeader.tsx` | 38 | 1 |
 | `src/features/workspace/compile-api-client.ts` | 48 | 3 |
-| `src/features/workspace/use-adhikar-controller.ts` | 46 | 14 |
-| `src/infrastructure/composition/service-factory.ts` | 38 | 2 |
-| `src/infrastructure/gemini/extraction-prompt.ts` | 53 | 1 |
-| `src/infrastructure/gemini/gemini-clarify-assistant.ts` | 135 | 8 |
-| `src/infrastructure/gemini/gemini-notice-extractor.ts` | 83 | 2 |
-| `src/infrastructure/security/sha256-cache.ts` | 51 | 3 |
-| `src/infrastructure/security/sliding-window-limiter.ts` | 37 | 2 |
-| `src/infrastructure/verifiers/census-geo-verifier.ts` | 38 | 1 |
+| `src/features/workspace/use-adhikar-controller.ts` | 67 | 14 |
+| `src/infrastructure/composition/service-factory.ts` | 40 | 2 |
+| `src/infrastructure/gemini/extraction-prompt.ts` | 56 | 1 |
+| `src/infrastructure/gemini/gemini-clarify-assistant.ts` | 136 | 8 |
+| `src/infrastructure/gemini/gemini-notice-extractor.ts` | 84 | 2 |
+| `src/infrastructure/security/sha256-cache.ts` | 52 | 3 |
+| `src/infrastructure/security/sliding-window-limiter.ts` | 38 | 2 |
+| `src/infrastructure/verifiers/census-geo-verifier.ts` | 39 | 1 |
 | `src/infrastructure/verifiers/circuit-breaker.ts` | 44 | 3 |
 | `src/infrastructure/verifiers/composite-statutory-verifier.ts` | 51 | 4 |
-| `src/infrastructure/verifiers/federal-register-verifier.ts` | 42 | 2 |
-| `src/infrastructure/verifiers/http-fetch-json.ts` | 21 | 1 |
-| `src/infrastructure/verifiers/nager-holiday-verifier.ts` | 36 | 2 |
+| `src/infrastructure/verifiers/federal-register-verifier.ts` | 43 | 2 |
+| `src/infrastructure/verifiers/http-fetch-json.ts` | 22 | 1 |
+| `src/infrastructure/verifiers/nager-holiday-verifier.ts` | 37 | 2 |
 | `src/shared/configuration/env.ts` | 25 | 2 |
 | `src/shared/errors/app-error.ts` | 27 | 1 |
-| `src/shared/http/api-route-helpers.ts` | 112 | 13 |
-| `src/shared/utilities/redacting-logger.ts` | 42 | 6 |
-| `src/shared/validation/clarify-schemas.ts` | 68 | 0 |
-| `src/shared/validation/compile-schemas.ts` | 47 | 0 |
-| `src/shared/validation/magic-bytes.ts` | 49 | 11 |
+| `src/shared/http/api-route-helpers.ts` | 116 | 13 |
+| `src/shared/utilities/redacting-logger.ts` | 44 | 6 |
+| `src/shared/validation/clarify-schemas.ts` | 73 | 0 |
+| `src/shared/validation/compile-schemas.ts` | 53 | 0 |
+| `src/shared/validation/magic-bytes.ts` | 50 | 11 |

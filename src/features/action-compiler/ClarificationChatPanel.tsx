@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type JSX } from "react";
 import { ChevronDown, ChevronUp, MessageSquare, Sparkles } from "lucide-react";
 import type { CompiledAdhikarPlan } from "@/domain/models/adhikar-types";
 import { ChatDrawerBody, type ChatMessage } from "@/features/action-compiler/ClarificationMessageList";
@@ -33,7 +33,7 @@ function PreCompileChatbotCard({ onQuickStartDemo }: { readonly onQuickStartDemo
   );
 }
 
-export function ClarificationChatPanel({ plan, onRecompileWithDocument, onQuickStartDemo, openSignal }: ClarificationChatPanelProps) {
+export function ClarificationChatPanel({ plan, onRecompileWithDocument, onQuickStartDemo, openSignal }: ClarificationChatPanelProps): JSX.Element {
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);

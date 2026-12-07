@@ -11,6 +11,7 @@ export { handleCorsPreflight as OPTIONS } from "@/shared/http/api-route-helpers"
 import { redactingLogger } from "@/shared/utilities/redacting-logger";
 import { ClarifyRequestSchema } from "@/shared/validation/clarify-schemas";
 
+/** Handles `POST /api/clarify` for grounded follow-up Q&A over a compiled action plan. */
 export async function POST(request: Request): Promise<NextResponse> {
   try {
     const services = getRuntimeServices();

@@ -3,6 +3,7 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { ActionPlanView } from "@/features/action-compiler/ActionPlanView";
 import { ClarificationChatPanel } from "@/features/action-compiler/ClarificationChatPanel";
 import { buildStatutoryDeadlineIcs } from "@/features/action-compiler/ics-calendar-builder";
+import { buildLocalizedSpeechText } from "@/features/action-compiler/bilingual-presenter";
 import type { CompiledAdhikarPlan } from "@/domain/models/adhikar-types";
 
 const samplePlan: CompiledAdhikarPlan = {
@@ -225,5 +226,8 @@ describe("ActionPlanView, Bilingual, ICS, Checklist, Print, Legal Aid & Clarify"
 
     render(<ClarificationChatPanel plan={null} onRecompileWithDocument={vi.fn()} />);
     expect(screen.getByText("Grounded Civic Rights Chatbot")).toBeInTheDocument();
+
+    const hiFallback = buildLocalizedSpeechText({ ...pendingPlan, actions: [] }, "hi");
+    expect(hiFallback).toContain("लिखित अपील जमा करें");
   });
 });
