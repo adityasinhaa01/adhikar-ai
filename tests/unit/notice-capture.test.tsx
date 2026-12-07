@@ -132,10 +132,13 @@ describe("Notice capture & workspace UI", () => {
     expect(screen.getByText(/Turn Any Government Notice/i)).toBeInTheDocument();
     expect(screen.getByText(/into a verified legal appeal\./i)).toBeInTheDocument();
 
-    const menuBtn = screen.getByRole("button", { name: "Open theme menu" });
-    expect(menuBtn).toHaveAttribute("aria-expanded", "false");
-    fireEvent.click(menuBtn);
-    expect(screen.getByRole("button", { name: "Close theme menu" })).toHaveAttribute("aria-expanded", "true");
+    const a11yBtn = screen.getByRole("button", { name: "Accessibility options" });
+    fireEvent.click(a11yBtn);
+    fireEvent.click(screen.getByRole("button", { name: "Dark Theme" }));
+    fireEvent.click(a11yBtn);
+    fireEvent.click(screen.getByRole("button", { name: "High Contrast" }));
+    fireEvent.click(a11yBtn);
+    fireEvent.click(screen.getByRole("button", { name: "Light Theme" }));
 
     const themeBtn = screen.getByRole("button", { name: /Toggle Light or Dark Theme/i });
     expect(themeBtn).toHaveAttribute("aria-pressed", "false");

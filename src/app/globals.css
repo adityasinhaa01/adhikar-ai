@@ -70,7 +70,13 @@
 }
 
 html {
-  font-size: 90%;
+  font-size: 80%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 90%;
+  }
 }
 
 body {

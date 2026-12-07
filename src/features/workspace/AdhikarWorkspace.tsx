@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Contrast, Menu, MessageSquare, Moon, Scale, Sun, X } from "lucide-react";
+import { Accessibility, Contrast, MessageSquare, Moon, Scale, Sun } from "lucide-react";
 import { ActionPlanView } from "@/features/action-compiler/ActionPlanView";
 import { ClarificationChatPanel } from "@/features/action-compiler/ClarificationChatPanel";
 import { getDemoScenarios } from "@/features/notice-capture/demo-scenarios";
@@ -15,21 +15,17 @@ function WorkspaceHeader(props: {
   readonly onToggleColorMode: () => void;
   readonly onToggleContrast: () => void;
 }) {
-  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-4">
-      <div className="workspace-shell flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+      <div className="workspace-shell flex flex-wrap items-center justify-center gap-3 md:justify-between">
+        <div className="flex flex-col items-center gap-1.5 text-center md:flex-row md:gap-3 md:text-left">
           <Scale className="h-6 w-6 text-[var(--accent-terracotta)]" aria-hidden="true" />
           <div>
             <h1 className="text-[1.65rem] leading-tight font-extrabold tracking-[-0.03em]">AdhikarAI</h1>
             <p className="text-sm text-[var(--text-muted)]">Statutory Notice, Benefit Denial &amp; Civic Rights Action Compiler</p>
           </div>
         </div>
-        <button type="button" onClick={() => setMenuOpen((prev) => !prev)} aria-expanded={menuOpen} aria-controls="workspace-theme-menu" aria-label={menuOpen ? "Close theme menu" : "Open theme menu"} className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm font-semibold md:hidden">
-          {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-        </button>
-        <div id="workspace-theme-menu" className={`${menuOpen ? "flex w-full flex-col pt-1 md:w-auto md:flex-row md:pt-0" : "hidden md:flex"} flex-wrap items-stretch gap-2.5 md:items-center`}>
+        <div className="hidden flex-wrap items-center gap-2.5 md:flex">
           <button type="button" onClick={props.onToggleColorMode} aria-label={props.colorMode === "dark" ? "Light Mode — Toggle Light or Dark Theme" : "Dark Mode — Toggle Light or Dark Theme"} aria-pressed={props.colorMode === "dark"} className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-[0.95rem] font-semibold transition hover:border-[var(--accent-terracotta)]">
             {props.colorMode === "dark" ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
             <span>{props.colorMode === "dark" ? "Light Mode" : "Dark Mode"}</span>
@@ -41,6 +37,34 @@ function WorkspaceHeader(props: {
         </div>
       </div>
     </header>
+  );
+}
+
+function MobileA11yMenu(props: {
+  readonly colorMode: "light" | "dark";
+  readonly highContrast: boolean;
+  readonly onToggleColorMode: () => void;
+  readonly onToggleContrast: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const pickTheme = (target: "light" | "dark") => {
+    if (props.highContrast) props.onToggleContrast();
+    if (props.colorMode !== target) props.onToggleColorMode();
+    setOpen(false);
+  };
+  return (
+    <div className="no-print fixed bottom-4 left-4 z-40 md:hidden">
+      {open ? (
+        <div role="region" aria-label="Accessibility theme options" className="mb-2 flex flex-col gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2 shadow-lg">
+          <button type="button" onClick={() => pickTheme("light")} className="min-h-[44px] rounded-lg px-3 py-1.5 text-left text-xs font-bold hover:bg-[var(--bg-elevated)]">Light Theme</button>
+          <button type="button" onClick={() => pickTheme("dark")} className="min-h-[44px] rounded-lg px-3 py-1.5 text-left text-xs font-bold hover:bg-[var(--bg-elevated)]">Dark Theme</button>
+          <button type="button" onClick={() => { props.onToggleContrast(); setOpen(false); }} className="min-h-[44px] rounded-lg px-3 py-1.5 text-left text-xs font-bold hover:bg-[var(--bg-elevated)]">High Contrast</button>
+        </div>
+      ) : null}
+      <button type="button" onClick={() => setOpen((prev) => !prev)} aria-expanded={open} aria-label="Accessibility options" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] p-2.5 shadow-lg">
+        <Accessibility className="h-5 w-5 text-[var(--accent-terracotta)]" aria-hidden="true" />
+      </button>
+    </div>
   );
 }
 
@@ -88,6 +112,7 @@ export function AdhikarWorkspace() {
           )}
         </div>
       </main>
+      <MobileA11yMenu colorMode={ctrl.colorMode} highContrast={ctrl.highContrast} onToggleColorMode={ctrl.toggleColorMode} onToggleContrast={ctrl.toggleHighContrast} />
       <button type="button" onClick={openChatbot} aria-label="Open Civic Rights Chatbot" className="no-print fixed right-6 bottom-6 z-40 inline-flex min-h-[48px] items-center gap-2.5 rounded-full border border-[var(--accent-terracotta)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-bold text-[var(--text-primary)] shadow-[var(--shadow-card)] transition hover:border-[var(--accent-warm)]">
         <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" aria-hidden="true" />
         <MessageSquare className="h-4 w-4 text-[var(--accent-warm)]" aria-hidden="true" />
