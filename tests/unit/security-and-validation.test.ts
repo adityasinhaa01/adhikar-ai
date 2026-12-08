@@ -100,6 +100,14 @@ describe("SlidingWindowLimiter & Sha256TtlCache", () => {
 
     const zeroLimiter = new SlidingWindowLimiter(0, 1000);
     expect(zeroLimiter.check("ip2", 5000).allowed).toBe(false);
+
+    const boundedLimiter = new SlidingWindowLimiter(5, 10_000, 2);
+    boundedLimiter.check("k1", 1000);
+    boundedLimiter.check("k2", 1100);
+    boundedLimiter.check("k1", 1200); // refreshes k1 recency
+    boundedLimiter.check("k3", 1300); // evicts k2
+    expect(boundedLimiter.size).toBe(2);
+    expect(boundedLimiter.check("k1", 1400).remaining).toBe(2);
   });
 
   it("throws status fallback message when API error body lacks message", async () => {
@@ -125,8 +133,13 @@ describe("SlidingWindowLimiter & Sha256TtlCache", () => {
     cache.set(k3, "v3", 2000); // evicts k2
     expect(cache.get(k2, 2500)).toBeUndefined();
     expect(cache.get(k1, 2500)).toBe("v1");
+    expect(cache.size).toBe(2);
     cache.set(k1, "v1-updated", 2500);
     expect(cache.get(k1, 2600)).toBe("v1-updated");
     expect(cache.get(k1, 8000)).toBeUndefined(); // expired
+
+    const defaultCache = new Sha256TtlCache<string>();
+    defaultCache.set("d1", "ok", 1000);
+    expect(defaultCache.size).toBe(1);
   });
 });

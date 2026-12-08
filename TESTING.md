@@ -1,14 +1,14 @@
 # Testing & Mutation Report
 
-Generated: 2026-12-08T14:38:29.862Z
+Generated: 2026-12-08T15:33:15.726Z
 
 ## 1. Vitest V8 Coverage Summary
 
 | Metric | Percentage | Threshold |
 |---|---:|---:|
 | Statements | 100% | >= 98.5% |
-| Branches | 98.74% | >= 98.5% |
-| Functions | 99.51% | >= 98.5% |
+| Branches | 98.75% | >= 98.5% |
+| Functions | 99.52% | >= 98.5% |
 | Lines | 100% | >= 98.5% |
 
 ### Per-File Coverage Breakdown

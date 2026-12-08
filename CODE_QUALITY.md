@@ -1,6 +1,6 @@
 # Code Quality Report
 
-Generated: 2026-12-08T14:38:29.862Z
+Generated: 2026-12-08T15:33:15.726Z
 
 ## Static Analysis & Quality Gates
 
@@ -62,8 +62,8 @@ Total source files analyzed: **59**
 | `src/infrastructure/gemini/extraction-prompt.ts` | 56 | 1 |
 | `src/infrastructure/gemini/gemini-clarify-assistant.ts` | 55 | 1 |
 | `src/infrastructure/gemini/gemini-notice-extractor.ts` | 84 | 2 |
-| `src/infrastructure/security/sha256-cache.ts` | 52 | 3 |
-| `src/infrastructure/security/sliding-window-limiter.ts` | 38 | 2 |
+| `src/infrastructure/security/sha256-cache.ts` | 57 | 3 |
+| `src/infrastructure/security/sliding-window-limiter.ts` | 58 | 3 |
 | `src/infrastructure/verifiers/census-geo-verifier.ts` | 39 | 1 |
 | `src/infrastructure/verifiers/circuit-breaker.ts` | 44 | 3 |
 | `src/infrastructure/verifiers/composite-statutory-verifier.ts` | 51 | 4 |

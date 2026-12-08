@@ -5,15 +5,20 @@ interface CacheEntry<T> {
   readonly expiresAtMs: number;
 }
 
-/** Content-addressed SHA-256 TTL deduplication cache with bounded FIFO eviction. */
+/** Content-addressed SHA-256 TTL deduplication cache with bounded LRU eviction. */
 export class Sha256TtlCache<T> {
   private readonly maxEntries: number;
   private readonly ttlMs: number;
   private readonly store = new Map<string, CacheEntry<T>>();
 
-  public constructor(maxEntries: number, ttlMs: number) {
+  public constructor(maxEntries = 1000, ttlMs = 300_000) {
     this.maxEntries = maxEntries;
     this.ttlMs = ttlMs;
+  }
+
+  /** Returns the current number of cached entries. */
+  public get size(): number {
+    return this.store.size;
   }
 
   public static computeDigest(parts: readonly string[]): string {

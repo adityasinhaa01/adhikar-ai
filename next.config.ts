@@ -12,6 +12,7 @@ const cspHeader = [
   connectSrc,
   "frame-ancestors 'none'",
   "base-uri 'self'",
+  "object-src 'none'",
   "form-action 'self'",
 ].join("; ");
 
