@@ -26,6 +26,7 @@ const CompiledPlanSchema = z.object({
     goodCauseEligible: z.boolean(),
     holidaysApplied: z.array(z.string()),
     ruleApplied: z.string(),
+    calculationTrace: z.array(z.string()).optional(),
   }),
   documentGap: z.object({
     requiredDocuments: z.array(z.string()),

@@ -1,6 +1,6 @@
 # Code Quality Report
 
-Generated: 2026-12-08T19:04:27.451Z
+Generated: 2026-12-08T19:18:32.442Z
 
 ## Static Analysis & Quality Gates
 
@@ -27,11 +27,11 @@ Total source files analyzed: **64**
 | `src/application/ports/notice-extractor-port.ts` | 20 | 0 |
 | `src/application/ports/statutory-verifier-port.ts` | 21 | 0 |
 | `src/application/use-cases/compile-adhikar-plan.ts` | 71 | 2 |
-| `src/domain/models/adhikar-types.ts` | 124 | 0 |
+| `src/domain/models/adhikar-types.ts` | 125 | 0 |
 | `src/domain/policies/action-step-builder.ts` | 43 | 1 |
 | `src/domain/policies/appeal-packet-compiler.ts` | 136 | 9 |
 | `src/domain/policies/clarification-patcher.ts` | 78 | 6 |
-| `src/domain/policies/deadline-calculator.ts` | 112 | 9 |
+| `src/domain/policies/deadline-calculator.ts` | 117 | 9 |
 | `src/domain/policies/evidence-gap-solver.ts` | 75 | 5 |
 | `src/domain/policies/notice-validity-auditor.ts` | 43 | 1 |
 | `src/domain/policies/offline-fallback-extractor.ts` | 77 | 8 |
@@ -42,14 +42,14 @@ Total source files analyzed: **64**
 | `src/domain/sanitization/input-sanitizer.ts` | 38 | 1 |
 | `src/features/action-compiler/ActionPlanTabs.tsx` | 125 | 8 |
 | `src/features/action-compiler/ActionPlanView.tsx` | 114 | 14 |
-| `src/features/action-compiler/AppealExportModal.tsx` | 94 | 11 |
+| `src/features/action-compiler/AppealExportModal.tsx` | 98 | 12 |
 | `src/features/action-compiler/ClarificationChatPanel.tsx` | 74 | 9 |
 | `src/features/action-compiler/ClarificationMessageList.tsx` | 81 | 8 |
-| `src/features/action-compiler/DeadlineCard.tsx` | 60 | 3 |
+| `src/features/action-compiler/DeadlineCard.tsx` | 71 | 5 |
 | `src/features/action-compiler/DocumentGapCard.tsx` | 92 | 10 |
 | `src/features/action-compiler/EpistemicLedger.tsx` | 96 | 11 |
 | `src/features/action-compiler/bilingual-presenter.ts` | 81 | 3 |
-| `src/features/action-compiler/ics-calendar-builder.ts` | 62 | 6 |
+| `src/features/action-compiler/ics-calendar-builder.ts` | 64 | 8 |
 | `src/features/action-compiler/speech-readout.ts` | 33 | 3 |
 | `src/features/notice-capture/AttachmentDropzone.tsx` | 79 | 5 |
 | `src/features/notice-capture/NoticeInputForm.tsx` | 92 | 9 |
@@ -79,6 +79,6 @@ Total source files analyzed: **64**
 | `src/shared/errors/app-error.ts` | 27 | 1 |
 | `src/shared/http/api-route-helpers.ts` | 130 | 14 |
 | `src/shared/utilities/redacting-logger.ts` | 44 | 6 |
-| `src/shared/validation/clarify-schemas.ts` | 92 | 0 |
+| `src/shared/validation/clarify-schemas.ts` | 93 | 0 |
 | `src/shared/validation/compile-schemas.ts` | 53 | 0 |
 | `src/shared/validation/magic-bytes.ts` | 50 | 11 |

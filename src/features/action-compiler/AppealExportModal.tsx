@@ -33,6 +33,10 @@ function ExportActions(props: {
         <Printer className="h-3.5 w-3.5" aria-hidden="true" />
         Print Official Packet
       </button>
+      <button type="button" disabled={!props.confirmed} onClick={() => window.print()} className="inline-flex items-center gap-1.5 rounded border border-current px-3 py-2 text-xs font-bold disabled:opacity-40">
+        <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+        Print Formal Letter
+      </button>
       <button type="button" disabled={!props.confirmed} onClick={() => triggerDownload(`appeal-${props.plan.planId}.txt`, props.rehydratedDraft, "text/plain")} className="inline-flex items-center gap-1.5 rounded border border-current px-3 py-2 text-xs font-bold disabled:opacity-40">
         <Download className="h-3.5 w-3.5" aria-hidden="true" />
         Download Appeal (.txt)
@@ -79,7 +83,7 @@ export function AppealExportModal({ isOpen, plan, piiVault, onClose }: AppealExp
   if (!isOpen) return null;
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="export-modal-title" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <div className="print-appeal-packet w-full max-w-2xl space-y-4 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-7 py-6 text-[var(--text-primary)]">
+      <div className="print-appeal-packet printable-appeal-sheet w-full max-w-2xl space-y-4 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-7 py-6 text-[var(--text-primary)]">
         <ExportDialogHeader closeBtnRef={closeBtnRef} onClose={onClose} />
         <pre className="max-h-60 overflow-auto whitespace-pre-wrap rounded border border-current/25 p-3 text-xs">{rehydratedDraft}</pre>
         <label className="no-print flex items-start gap-2 text-sm">

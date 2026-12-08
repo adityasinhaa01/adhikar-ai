@@ -19,7 +19,18 @@ describe("calculateStatutoryDeadline", () => {
       goodCauseEligible: false,
       holidaysApplied: [],
       ruleApplied: "INSUFFICIENT_DATE_OR_WINDOW",
+      calculationTrace: ["Rule INSUFFICIENT_DATE_OR_WINDOW: missing notice date"],
     });
+
+    expect(
+      calculateStatutoryDeadline({
+        noticeDateIso: "2026-06-01",
+        responseWindowDays: null,
+        businessDaysOnly: false,
+        holidayDatesIso: [],
+        referenceTodayIso: "2026-06-01",
+      }).calculationTrace,
+    ).toEqual(["Rule INSUFFICIENT_DATE_OR_WINDOW: 2026-06-01"]);
 
     expect(
       calculateStatutoryDeadline({
@@ -122,10 +133,37 @@ describe("calculateStatutoryDeadline", () => {
       responseWindowDays: 5,
       businessDaysOnly: true,
       holidayDatesIso: ["2026-06-19"],
+      referenceTodayIso: "2026-06-15",
+    });
+    expect(result.calculationTrace).toEqual([
+      "Notice/service date: 2026-06-15",
+      "Window: 5 business day(s)",
+      "Holidays excluded: 2026-06-19",
+      "Final cutoff: 2026-06-23 (8 day(s) remaining)",
+    ]);
+
+    const calNoHoliday = calculateStatutoryDeadline({
+      noticeDateIso: "2026-06-01",
+      responseWindowDays: 3,
+      businessDaysOnly: false,
+      holidayDatesIso: [],
+      referenceTodayIso: "2026-06-01",
+    });
+    expect(calNoHoliday.calculationTrace).toEqual([
+      "Notice/service date: 2026-06-01",
+      "Window: 3 calendar day(s)",
+      "Final cutoff: 2026-06-04 (3 day(s) remaining)",
+    ]);
+
+    const result2 = calculateStatutoryDeadline({
+      noticeDateIso: "2026-06-15",
+      responseWindowDays: 5,
+      businessDaysOnly: true,
+      holidayDatesIso: ["2026-06-19"],
       referenceTodayIso: "2026-06-16",
     });
 
-    expect(result).toEqual({
+    expect(result2).toEqual({
       noticeDateIso: "2026-06-15",
       computedDeadlineIso: "2026-06-23",
       daysRemaining: 7,
@@ -133,6 +171,12 @@ describe("calculateStatutoryDeadline", () => {
       goodCauseEligible: false,
       holidaysApplied: ["2026-06-19"],
       ruleApplied: "BUSINESS_DAYS_WITH_HOLIDAY_ROLL_FORWARD",
+      calculationTrace: [
+        "Notice/service date: 2026-06-15",
+        "Window: 5 business day(s)",
+        "Holidays excluded: 2026-06-19",
+        "Final cutoff: 2026-06-23 (7 day(s) remaining)",
+      ],
     });
   });
 
@@ -154,6 +198,12 @@ describe("calculateStatutoryDeadline", () => {
       goodCauseEligible: false,
       holidaysApplied: ["2026-07-03"],
       ruleApplied: "CALENDAR_DAYS_WITH_WEEKEND_HOLIDAY_ROLL_FORWARD",
+      calculationTrace: [
+        "Notice/service date: 2026-07-01",
+        "Window: 2 calendar day(s)",
+        "Holidays excluded: 2026-07-03",
+        "Final cutoff: 2026-07-06 (0 day(s) remaining)",
+      ],
     });
   });
 
@@ -194,5 +244,17 @@ describe("calculateStatutoryDeadline", () => {
     expect(beyond30.daysRemaining).toBe(-31);
     expect(beyond30.isExpired).toBe(true);
     expect(beyond30.goodCauseEligible).toBe(false);
+  });
+
+  it("formats multiple excluded holidays as a comma-separated list in calculationTrace", () => {
+    const result = calculateStatutoryDeadline({
+      noticeDateIso: "2026-07-01",
+      responseWindowDays: 2,
+      businessDaysOnly: true,
+      holidayDatesIso: ["2026-07-03", "2026-07-06"],
+      referenceTodayIso: "2026-07-01",
+    });
+    expect(result.computedDeadlineIso).toBe("2026-07-07");
+    expect(result.calculationTrace).toContain("Holidays excluded: 2026-07-03, 2026-07-06");
   });
 });

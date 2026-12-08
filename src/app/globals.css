@@ -125,6 +125,10 @@ body {
 }
 
 @media print {
+  @page {
+    margin: 1in;
+  }
+
   header,
   footer,
   form,
@@ -132,18 +136,22 @@ body {
     display: none !important;
   }
 
-  .print-appeal-packet {
+  .print-appeal-packet,
+  .printable-appeal-sheet {
     position: static !important;
     max-width: 100% !important;
     border: none !important;
     background: #ffffff !important;
     color: #000000 !important;
+    font-family: Georgia, "Times New Roman", serif !important;
     padding: 0 !important;
   }
 
-  .print-appeal-packet pre {
+  .print-appeal-packet pre,
+  .printable-appeal-sheet pre {
     max-height: none !important;
     border: none !important;
+    font-family: Georgia, "Times New Roman", serif !important;
     font-size: 12pt !important;
     line-height: 1.5 !important;
   }

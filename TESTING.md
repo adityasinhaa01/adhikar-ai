@@ -1,14 +1,14 @@
 # Testing & Mutation Report
 
-Generated: 2026-12-08T19:04:27.451Z
+Generated: 2026-12-08T19:18:32.442Z
 
 ## 1. Vitest V8 Coverage Summary
 
 | Metric | Percentage | Threshold |
 |---|---:|---:|
 | Statements | 100% | >= 98.5% |
-| Branches | 98.9% | >= 98.5% |
-| Functions | 98.68% | >= 98.5% |
+| Branches | 98.91% | >= 98.5% |
+| Functions | 98.7% | >= 98.5% |
 | Lines | 100% | >= 98.5% |
 
 ### Per-File Coverage Breakdown
@@ -34,7 +34,7 @@ Generated: 2026-12-08T19:04:27.451Z
 | `src/domain/sanitization/input-sanitizer.ts` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/ActionPlanTabs.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/ActionPlanView.tsx` | 100% | 100% | 100% | 100% |
-| `src/features/action-compiler/AppealExportModal.tsx` | 100% | 95.23% | 100% | 100% |
+| `src/features/action-compiler/AppealExportModal.tsx` | 100% | 95.45% | 100% | 100% |
 | `src/features/action-compiler/bilingual-presenter.ts` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/ClarificationChatPanel.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/ClarificationMessageList.tsx` | 100% | 95.65% | 100% | 100% |
@@ -78,14 +78,14 @@ Generated: 2026-12-08T19:04:27.451Z
 ## 2. StrykerJS Domain Mutation Testing (`src/domain/**/*.ts`)
 
 - **Mutation Score:** 100% (Threshold: >= 99.5%)
-- **Summary:** 729 killed, 6 timeout, 0 survived / 735 total evaluated
+- **Summary:** 747 killed, 6 timeout, 0 survived / 753 total evaluated
 
 | File | Killed | Timeout | Survived | NoCoverage | Score |
 |---|---:|---:|---:|---:|---:|
 | `src/domain/policies/action-step-builder.ts` | 21 | 0 | 0 | 0 | 100% |
 | `src/domain/policies/appeal-packet-compiler.ts` | 94 | 0 | 0 | 0 | 100% |
 | `src/domain/policies/clarification-patcher.ts` | 61 | 0 | 0 | 0 | 100% |
-| `src/domain/policies/deadline-calculator.ts` | 86 | 6 | 0 | 0 | 100% |
+| `src/domain/policies/deadline-calculator.ts` | 104 | 6 | 0 | 0 | 100% |
 | `src/domain/policies/evidence-gap-solver.ts` | 52 | 0 | 0 | 0 | 100% |
 | `src/domain/policies/notice-validity-auditor.ts` | 47 | 0 | 0 | 0 | 100% |
 | `src/domain/policies/offline-fallback-extractor.ts` | 150 | 0 | 0 | 0 | 100% |

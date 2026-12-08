@@ -87,6 +87,7 @@ export interface DeadlineSummary {
   readonly goodCauseEligible: boolean;
   readonly holidaysApplied: readonly string[];
   readonly ruleApplied: string;
+  readonly calculationTrace?: readonly string[] | undefined;
 }
 
 /** Partition of required, present, and missing supporting documents for an appeal. */

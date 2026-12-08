@@ -19,6 +19,7 @@ const samplePlan: CompiledAdhikarPlan = {
     goodCauseEligible: false,
     holidaysApplied: ["2026-06-19"],
     ruleApplied: "BUSINESS_DAYS_WITH_HOLIDAY_ROLL_FORWARD",
+    calculationTrace: ["Notice/service date: 2026-06-01", "Window: 10 business day(s)", "Final cutoff: 2026-06-15 (2 day(s) remaining)"],
   },
   documentGap: {
     requiredDocuments: ["Notice", "Income Proof"],
@@ -64,6 +65,9 @@ describe("ActionPlanView, Bilingual, ICS, Checklist, Print, Legal Aid & Clarify"
     expect(ics).toContain("DTSTART;VALUE=DATE:20260615");
     expect(ics).toContain("TRIGGER:-PT48H");
     expect(ics).toContain("TRIGGER:-PT24H");
+    expect(ics).toContain("DTSTART;VALUE=DATE:20260629");
+    expect(ics).toContain("Verify Authority Acknowledgment / Escalate Unanswered Appeal");
+    expect(screen.getByText("View date calculation trace")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /हिंदी \/ Bilingual/i }));
     expect(screen.getByText(/वैधानिक समय-सीमा/i)).toBeInTheDocument();
@@ -84,7 +88,7 @@ describe("ActionPlanView, Bilingual, ICS, Checklist, Print, Legal Aid & Clarify"
     expect(utterances[1]?.lang).toBe("en-US");
   });
 
-  it("tracks interactive document readiness checklist and prints/exports modal", () => {
+  it("tracks interactive document readiness checklist and prints/exports modal", async () => {
     vi.stubGlobal("URL", { createObjectURL: vi.fn(() => "blob:test"), revokeObjectURL: vi.fn() });
     const printMock = vi.fn();
     vi.stubGlobal("print", printMock);
@@ -103,8 +107,11 @@ describe("ActionPlanView, Bilingual, ICS, Checklist, Print, Legal Aid & Clarify"
     fireEvent.click(openBtn);
     const dialog = screen.getByRole("dialog");
     fireEvent.click(dialog.querySelector('input[type="checkbox"]')!);
+    await waitFor(() => expect(dialog.querySelector('input[type="checkbox"]')).toBeChecked());
+    fireEvent.click(screen.getByRole("button", { name: "Print Formal Letter" }));
+    expect(printMock).toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: /Print Official Packet/i }));
-    expect(printMock).toHaveBeenCalledOnce();
+    expect(printMock).toHaveBeenCalledTimes(2);
     fireEvent.click(screen.getByRole("button", { name: /Download Appeal \(\.txt\)/i }));
     fireEvent.click(screen.getByRole("button", { name: /Download Packet \(\.json\)/i }));
     fireEvent.keyDown(window, { key: "Escape" });

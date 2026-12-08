@@ -63,7 +63,10 @@ function computeDeadlineDate(
 }
 
 function emptyDeadlineSummary(noticeDateIso: string | null, ruleApplied: string): DeadlineSummary {
-  return { noticeDateIso, computedDeadlineIso: null, daysRemaining: null, isExpired: false, goodCauseEligible: false, holidaysApplied: [], ruleApplied };
+  return {
+    noticeDateIso, computedDeadlineIso: null, daysRemaining: null, isExpired: false, goodCauseEligible: false,
+    holidaysApplied: [], ruleApplied, calculationTrace: [`Rule ${ruleApplied}: ${noticeDateIso ?? "missing notice date"}`],
+  };
 }
 
 function hasValidWindow(
@@ -95,17 +98,19 @@ export function calculateStatutoryDeadline(input: DeadlineCalculationInput): Dea
     new Set(input.holidayDatesIso),
   );
 
+  const computedDeadlineIso = formatUtcDate(deadlineDate);
   const daysRemaining = Math.ceil((deadlineDate.getTime() - todayDate.getTime()) / MS_PER_DAY);
   const isExpired = daysRemaining < 0;
+  const calculationTrace = [
+    `Notice/service date: ${input.noticeDateIso}`,
+    `Window: ${input.responseWindowDays} ${input.businessDaysOnly ? "business" : "calendar"} day(s)`,
+    ...(holidaysApplied.length > 0 ? [`Holidays excluded: ${holidaysApplied.join(", ")}`] : []),
+    `Final cutoff: ${computedDeadlineIso} (${daysRemaining} day(s) remaining)`,
+  ];
   return {
-    noticeDateIso: input.noticeDateIso,
-    computedDeadlineIso: formatUtcDate(deadlineDate),
-    daysRemaining,
-    isExpired,
-    goodCauseEligible: isExpired && daysRemaining >= -30,
-    holidaysApplied,
-    ruleApplied: input.businessDaysOnly
-      ? "BUSINESS_DAYS_WITH_HOLIDAY_ROLL_FORWARD"
-      : "CALENDAR_DAYS_WITH_WEEKEND_HOLIDAY_ROLL_FORWARD",
+    noticeDateIso: input.noticeDateIso, computedDeadlineIso, daysRemaining, isExpired,
+    goodCauseEligible: isExpired && daysRemaining >= -30, holidaysApplied,
+    ruleApplied: input.businessDaysOnly ? "BUSINESS_DAYS_WITH_HOLIDAY_ROLL_FORWARD" : "CALENDAR_DAYS_WITH_WEEKEND_HOLIDAY_ROLL_FORWARD",
+    calculationTrace,
   };
 }

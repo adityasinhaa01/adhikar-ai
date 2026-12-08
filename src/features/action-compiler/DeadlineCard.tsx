@@ -20,6 +20,16 @@ function downloadIcsFile(plan: CompiledAdhikarPlan): void {
   URL.revokeObjectURL(url);
 }
 
+function DeadlineTraceDetails({ trace }: { readonly trace?: readonly string[] | undefined }) {
+  if (!trace || trace.length === 0) return null;
+  return (
+    <details className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 text-xs">
+      <summary className="cursor-pointer font-bold">View date calculation trace</summary>
+      <ul className="mt-2 list-disc space-y-1 pl-4">{trace.map((step) => <li key={step}>{step}</li>)}</ul>
+    </details>
+  );
+}
+
 export function DeadlineCard({ plan, heading, downloadLabel }: DeadlineCardProps): JSX.Element {
   const deadline = plan.deadlineSummary;
   const tollingLabel = deadline.goodCauseEligible
@@ -54,6 +64,7 @@ export function DeadlineCard({ plan, heading, downloadLabel }: DeadlineCardProps
       </dl>
       <p className="font-mono-code text-[var(--text-muted)]">Rule: {deadline.ruleApplied}</p>
       {deadline.holidaysApplied.length > 0 ? <p className="font-mono-code text-[var(--text-muted)]">Public holidays excluded: {deadline.holidaysApplied.join(", ")}</p> : null}
+      <DeadlineTraceDetails trace={deadline.calculationTrace} />
     </section>
   );
 }
