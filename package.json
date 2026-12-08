@@ -27,7 +27,7 @@
     "benchmark": "node scripts/benchmark-pipeline.mjs"
   },
   "dependencies": {
-    "@google/genai": "^1.30.0",
+    "@google/genai": "^3.7.0",
     "lucide-react": "^0.511.0",
     "next": "^15.3.3",
     "react": "^19.1.0",
