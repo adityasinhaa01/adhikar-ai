@@ -17,12 +17,13 @@
     "check:duplication": "jscpd src --min-lines 4 --min-tokens 40 --threshold 0 --reporters console",
     "check:complexity": "node scripts/check-complexity.mjs",
     "security:check": "node scripts/check-secrets.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run",
     "test:e2e": "playwright test tests/e2e",
     "test:a11y": "playwright test tests/accessibility",
-    "verify": "npm run lint && npm run typecheck && npm run check:architecture && npm run check:unused && npm run check:duplication && npm run check:complexity && npm run security:check && npm run test:coverage && npm run build",
+    "verify": "npm run lint && npm run typecheck && npm run check:architecture && npm run check:unused && npm run check:duplication && npm run check:complexity && npm run security:check && npm run check:links && npm run test:coverage && npm run build",
     "benchmark": "node scripts/benchmark-pipeline.mjs"
   },
   "dependencies": {
