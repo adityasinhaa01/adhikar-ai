@@ -44,6 +44,24 @@ const CompiledPlanSchema = z.object({
   ),
   formalAppealDraft: z.string(),
   safetyDisclaimer: z.string(),
+  proceduralDefects: z
+    .array(
+      z.object({
+        code: z.enum(["TRUNCATED_WINDOW", "COERCIVE_WAIVER", "MISSING_DOCKET_REF"]),
+        severity: z.enum(["HIGH", "MEDIUM"]),
+        summary: z.string(),
+        legalBasis: z.string(),
+      }),
+    )
+    .optional(),
+  groundingWarnings: z.array(z.string()).optional(),
+});
+
+/** Zod schema for a closed-loop clarification mutation patch. */
+const PlanMutationPatchSchema = z.object({
+  resolvedDocumentIds: z.array(z.string()).optional(),
+  correctedServiceDateIso: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  additionalFacts: z.array(z.string()).optional(),
 });
 
 /** Zod schema for a single user or assistant turn in clarification history. */
@@ -64,6 +82,7 @@ export const ClarifyResponseSchema = z.object({
   answer: z.string().min(1),
   suggestedDocumentToAdd: z.string().nullable(),
   groundedCitations: z.array(z.string()),
+  planPatch: PlanMutationPatchSchema.optional(),
 });
 
 /** Validated clarification response type inferred from {@link ClarifyResponseSchema}. */

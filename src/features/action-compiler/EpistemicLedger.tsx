@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type JSX } from "react";
-import type { EpistemicClaim, EvidenceOrigin } from "@/domain/models/adhikar-types";
+import type { EpistemicClaim, EvidenceOrigin, ProceduralDefect } from "@/domain/models/adhikar-types";
 
 type FilterTab = "ALL" | "VERIFIED_STATUTE_API" | "DOCUMENT_EXTRACTED" | "MISSING_REQUIRED";
 
@@ -57,12 +57,27 @@ function ClaimList({ claims }: { readonly claims: readonly EpistemicClaim[] }) {
   );
 }
 
+function DefectAlertBanner({ defects, warnings }: { readonly defects: readonly ProceduralDefect[]; readonly warnings: readonly string[] }) {
+  if (defects.length === 0 && warnings.length === 0) return null;
+  return (
+    <div className="space-y-1.5 rounded-lg border border-[var(--accent-terracotta)] bg-[var(--bg-elevated)] p-3 text-sm">
+      <p className="font-bold text-[var(--accent-warm)]">Procedural Audit &amp; Grounding ({defects.length} defects, {warnings.length} warnings)</p>
+      {defects.map((d) => <p key={d.code} className="text-xs">• [{d.code}] {d.summary}</p>)}
+      {warnings.map((w) => <p key={w} className="text-xs text-[var(--text-muted)]">⚠ {w}</p>)}
+    </div>
+  );
+}
+
 export function EpistemicLedger({
   claims,
   heading,
+  defects = [],
+  groundingWarnings = [],
 }: {
   readonly claims: readonly EpistemicClaim[];
   readonly heading: string;
+  readonly defects?: readonly ProceduralDefect[] | undefined;
+  readonly groundingWarnings?: readonly string[] | undefined;
 }): JSX.Element {
   const [activeTab, setActiveTab] = useState<FilterTab>("ALL");
   const filtered = claims.filter((claim) => matchesTab(claim.origin, activeTab));
@@ -73,6 +88,7 @@ export function EpistemicLedger({
         <h3 id="ledger-heading" className="text-[1.2rem] font-bold">{heading}</h3>
         <ClaimFilterTabs activeTab={activeTab} onSelect={setActiveTab} />
       </div>
+      <DefectAlertBanner defects={defects} warnings={groundingWarnings} />
       <ClaimList claims={filtered} />
     </section>
   );

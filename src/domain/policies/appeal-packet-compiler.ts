@@ -4,6 +4,7 @@ import type {
   DocumentGapSummary,
   EpistemicClaim,
   ExtractedNoticeEntity,
+  ProceduralDefect,
   UrgencyTier,
   VerifiedStatuteRecord,
 } from "@/domain/models/adhikar-types";
@@ -20,6 +21,8 @@ interface CompileAppealPacketInput {
   readonly urgency: UrgencyTier;
   readonly verifiedStatutes: readonly VerifiedStatuteRecord[];
   readonly sanitization: SanitizedInputResult;
+  readonly proceduralDefects?: readonly ProceduralDefect[] | undefined;
+  readonly groundingWarnings?: readonly string[] | undefined;
 }
 
 const SAFETY_DISCLAIMER =
@@ -71,18 +74,29 @@ function buildClaims(input: CompileAppealPacketInput): readonly EpistemicClaim[]
   return [...claims, ...buildMissingAndSecurityClaims(input)];
 }
 
-function formatAppealLetter(input: CompileAppealPacketInput): string {
+function formatAuthorityLine(input: CompileAppealPacketInput): string {
   const statuteRefs = input.verifiedStatutes.map((s) => `${s.referenceId} (${s.title})`).join("; ");
+  if (statuteRefs) return statuteRefs;
+  if (input.entity.statutoryCitation) return `${input.entity.statutoryCitation} [VERIFY CITATION BEFORE FILING]`;
+  return "Applicable Administrative Procedure";
+}
+
+function formatAppealLetter(input: CompileAppealPacketInput): string {
+  const defects = input.proceduralDefects ?? [];
   const lines = [
     "ADMINISTRATIVE APPEAL & STAY-OF-ACTION REQUEST",
     `To: ${input.entity.issuingAuthority}`,
     `Notice Date: ${input.entity.noticeDateIso ?? "Unknown"} | Computed Deadline: ${input.deadlineSummary.computedDeadlineIso ?? "Pending"}`,
     `Category: ${input.entity.noticeCategory} | Urgency: ${input.urgency}`,
-    `Referenced Authorities: ${statuteRefs || input.entity.statutoryCitation || "Applicable Administrative Procedure"}`,
+    `Referenced Authorities: ${formatAuthorityLine(input)}`,
     "",
     "Dear Appeals Officer,",
     `I formally appeal the adverse determination stated as: "${input.entity.statedReason}". I request an immediate administrative stay / aid-paid-pending continuation while this appeal is adjudicated.`,
   ];
+
+  if (defects.length > 0) {
+    lines.push(`GROUND 1 — PROCEDURAL DEFECTS DETECTED: ${defects.map((d) => `[${d.code}] ${d.summary}`).join(" ")}`);
+  }
 
   if (input.deadlineSummary.goodCauseEligible) {
     lines.push(
@@ -115,5 +129,7 @@ export function compileAppealPacket(input: CompileAppealPacketInput): CompiledAd
     actions: buildActionSteps(input.entity, input.deadlineSummary, input.documentGap),
     formalAppealDraft: formatAppealLetter(input),
     safetyDisclaimer: SAFETY_DISCLAIMER,
+    ...(input.proceduralDefects ? { proceduralDefects: input.proceduralDefects } : {}),
+    ...(input.groundingWarnings ? { groundingWarnings: input.groundingWarnings } : {}),
   };
 }

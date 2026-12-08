@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type JSX } from "react";
 import { ExternalLink } from "lucide-react";
-import type { CompiledActionStep, CompiledAdhikarPlan } from "@/domain/models/adhikar-types";
+import type { CompiledActionStep, CompiledAdhikarPlan, PlanMutationPatch } from "@/domain/models/adhikar-types";
 import { SectionTabsBar, StatusBanner, type SectionTab } from "@/features/action-compiler/ActionPlanTabs";
 import { AppealExportModal } from "@/features/action-compiler/AppealExportModal";
 import { getBilingualLabels, type ActionPlanLanguage } from "@/features/action-compiler/bilingual-presenter";
@@ -17,6 +17,7 @@ interface ActionPlanViewProps {
   readonly cached: boolean;
   readonly locationContext: string;
   readonly onRecompileWithDocument: (doc: string) => void;
+  readonly onApplyPlanPatch?: ((patch: PlanMutationPatch) => void) | undefined;
   readonly chatOpenSignal?: number;
 }
 
@@ -74,7 +75,7 @@ function PlanTabBody(props: {
   );
 }
 
-export function ActionPlanView({ plan, cached, locationContext, onRecompileWithDocument, chatOpenSignal }: ActionPlanViewProps): JSX.Element {
+export function ActionPlanView({ plan, cached, locationContext, onRecompileWithDocument, onApplyPlanPatch, chatOpenSignal }: ActionPlanViewProps): JSX.Element {
   const [speaking, setSpeaking] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [lang, setLang] = useState<ActionPlanLanguage>("en");
@@ -96,10 +97,10 @@ export function ActionPlanView({ plan, cached, locationContext, onRecompileWithD
       <SectionTabsBar activeTab={activeTab} onSelect={setActiveTab} />
       <PlanTabBody activeTab={activeTab} plan={plan} locationContext={locationContext} labels={labels} />
       <div className={activeTab === "chatbot" ? "space-y-4" : "hidden"}>
-        <ClarificationChatPanel plan={plan} onRecompileWithDocument={onRecompileWithDocument} openSignal={chatOpenSignal} />
+        <ClarificationChatPanel plan={plan} onRecompileWithDocument={onRecompileWithDocument} onApplyPlanPatch={onApplyPlanPatch} openSignal={chatOpenSignal} />
       </div>
       <div className={activeTab === "ledger" ? "space-y-4" : "hidden"}>
-        <EpistemicLedger claims={plan.claims} heading={labels.ledgerHeading} />
+        <EpistemicLedger claims={plan.claims} heading={labels.ledgerHeading} defects={plan.proceduralDefects} groundingWarnings={plan.groundingWarnings} />
       </div>
       <p className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-7 py-4 text-sm text-[var(--text-muted)]">{plan.safetyDisclaimer}</p>
       <AppealExportModal isOpen={exportOpen} plan={plan} onClose={() => setExportOpen(false)} />

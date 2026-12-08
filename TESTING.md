@@ -1,14 +1,14 @@
 # Testing & Mutation Report
 
-Generated: 2026-12-08T15:33:15.726Z
+Generated: 2026-12-08T15:52:57.765Z
 
 ## 1. Vitest V8 Coverage Summary
 
 | Metric | Percentage | Threshold |
 |---|---:|---:|
 | Statements | 100% | >= 98.5% |
-| Branches | 98.75% | >= 98.5% |
-| Functions | 99.52% | >= 98.5% |
+| Branches | 98.86% | >= 98.5% |
+| Functions | 99.08% | >= 98.5% |
 | Lines | 100% | >= 98.5% |
 
 ### Per-File Coverage Breakdown
@@ -22,10 +22,13 @@ Generated: 2026-12-08T15:33:15.726Z
 | `src/application/use-cases/compile-adhikar-plan.ts` | 100% | 100% | 100% | 100% |
 | `src/domain/policies/action-step-builder.ts` | 100% | 100% | 100% | 100% |
 | `src/domain/policies/appeal-packet-compiler.ts` | 100% | 100% | 100% | 100% |
+| `src/domain/policies/clarification-patcher.ts` | 100% | 100% | 100% | 100% |
 | `src/domain/policies/deadline-calculator.ts` | 100% | 100% | 100% | 100% |
 | `src/domain/policies/evidence-gap-solver.ts` | 100% | 100% | 100% | 100% |
+| `src/domain/policies/notice-validity-auditor.ts` | 100% | 100% | 100% | 100% |
 | `src/domain/policies/offline-fallback-extractor.ts` | 100% | 100% | 100% | 100% |
 | `src/domain/policies/urgency-classifier.ts` | 100% | 100% | 100% | 100% |
+| `src/domain/sanitization/ground-extraction.ts` | 100% | 100% | 100% | 100% |
 | `src/domain/sanitization/input-sanitizer.ts` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/ActionPlanTabs.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/action-compiler/ActionPlanView.tsx` | 100% | 100% | 100% | 100% |
@@ -44,10 +47,10 @@ Generated: 2026-12-08T15:33:15.726Z
 | `src/features/notice-capture/NoticeInputForm.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/notice-capture/VoiceDictationControl.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/workspace/AdhikarWorkspace.tsx` | 100% | 92.59% | 100% | 100% |
-| `src/features/workspace/compile-api-client.ts` | 100% | 90% | 100% | 100% |
+| `src/features/workspace/compile-api-client.ts` | 100% | 90.9% | 100% | 100% |
 | `src/features/workspace/HeroEditorialArt.tsx` | 100% | 100% | 100% | 100% |
 | `src/features/workspace/LandingOverview.tsx` | 100% | 100% | 100% | 100% |
-| `src/features/workspace/use-adhikar-controller.ts` | 100% | 100% | 100% | 100% |
+| `src/features/workspace/use-adhikar-controller.ts` | 100% | 100% | 90% | 100% |
 | `src/features/workspace/WorkspaceHeader.tsx` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/composition/service-factory.ts` | 100% | 100% | 100% | 100% |
 | `src/infrastructure/gemini/clarify-prompt-helpers.ts` | 100% | 100% | 100% | 100% |
@@ -73,16 +76,19 @@ Generated: 2026-12-08T15:33:15.726Z
 ## 2. StrykerJS Domain Mutation Testing (`src/domain/**/*.ts`)
 
 - **Mutation Score:** 100% (Threshold: >= 99.5%)
-- **Summary:** 501 killed, 6 timeout, 0 survived / 507 total evaluated
+- **Summary:** 640 killed, 6 timeout, 0 survived / 646 total evaluated
 
 | File | Killed | Timeout | Survived | NoCoverage | Score |
 |---|---:|---:|---:|---:|---:|
 | `src/domain/policies/action-step-builder.ts` | 21 | 0 | 0 | 0 | 100% |
-| `src/domain/policies/appeal-packet-compiler.ts` | 80 | 0 | 0 | 0 | 100% |
+| `src/domain/policies/appeal-packet-compiler.ts` | 94 | 0 | 0 | 0 | 100% |
+| `src/domain/policies/clarification-patcher.ts` | 61 | 0 | 0 | 0 | 100% |
 | `src/domain/policies/deadline-calculator.ts` | 86 | 6 | 0 | 0 | 100% |
 | `src/domain/policies/evidence-gap-solver.ts` | 52 | 0 | 0 | 0 | 100% |
+| `src/domain/policies/notice-validity-auditor.ts` | 47 | 0 | 0 | 0 | 100% |
 | `src/domain/policies/offline-fallback-extractor.ts` | 150 | 0 | 0 | 0 | 100% |
 | `src/domain/policies/urgency-classifier.ts` | 58 | 0 | 0 | 0 | 100% |
+| `src/domain/sanitization/ground-extraction.ts` | 17 | 0 | 0 | 0 | 100% |
 | `src/domain/sanitization/input-sanitizer.ts` | 54 | 0 | 0 | 0 | 100% |
 
 ## 3. End-to-End & WCAG 2.2 AA Accessibility Audits

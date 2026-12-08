@@ -62,7 +62,7 @@ function WorkspaceResultsColumn(props: {
   const { ctrl, chatOpenSignal, onQuickStartDemo } = props;
   if (ctrl.plan) {
     return (
-      <ActionPlanView plan={ctrl.plan} cached={ctrl.cached} locationContext={ctrl.locationContext} onRecompileWithDocument={ctrl.recompileWithDocument} chatOpenSignal={chatOpenSignal} />
+      <ActionPlanView plan={ctrl.plan} cached={ctrl.cached} locationContext={ctrl.locationContext} onRecompileWithDocument={ctrl.recompileWithDocument} onApplyPlanPatch={ctrl.applyPlanPatch} chatOpenSignal={chatOpenSignal} />
     );
   }
   return (

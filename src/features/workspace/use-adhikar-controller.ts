@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { CompiledAdhikarPlan } from "@/domain/models/adhikar-types";
+import type { CompiledAdhikarPlan, PlanMutationPatch } from "@/domain/models/adhikar-types";
+import { applyClarificationPatch } from "@/domain/policies/clarification-patcher";
 import type { AttachmentInput } from "@/shared/validation/compile-schemas";
 import type { DemoScenario } from "@/features/notice-capture/demo-scenarios";
 import { postCompileRequest } from "@/features/workspace/compile-api-client";
@@ -23,6 +24,7 @@ interface AdhikarController {
   readonly addAttachments: (items: readonly AttachmentInput[]) => void;
   readonly removeAttachment: (index: number) => void;
   readonly selectScenario: (s: DemoScenario) => void;
+  readonly applyPlanPatch: (patch: PlanMutationPatch) => void;
   readonly toggleColorMode: () => void;
   readonly toggleHighContrast: () => void;
 }
@@ -60,6 +62,7 @@ export function useAdhikarController(): AdhikarController {
     addAttachments: (items: readonly AttachmentInput[]) => setAttachments((prev) => [...prev, ...items].slice(0, 3)),
     removeAttachment: (index: number) => setAttachments((prev) => prev.filter((_, idx) => idx !== index)),
     selectScenario: (s: DemoScenario) => { setCitizenText(s.citizenText); setLocationContext(s.locationContext); setError(null); },
+    applyPlanPatch: (patch: PlanMutationPatch) => setPlan((prev) => (prev ? applyClarificationPatch(prev, patch) : prev)),
     toggleColorMode: () => setColorMode((prev) => (prev === "light" ? "dark" : "light")),
     toggleHighContrast: () => setHighContrast((prev) => !prev),
   };

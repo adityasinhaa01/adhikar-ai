@@ -3,7 +3,9 @@ import type { CompiledAdhikarPlan } from "@/domain/models/adhikar-types";
 import { compileAppealPacket } from "@/domain/policies/appeal-packet-compiler";
 import { calculateStatutoryDeadline } from "@/domain/policies/deadline-calculator";
 import { solveEvidenceGaps } from "@/domain/policies/evidence-gap-solver";
+import { auditNoticeValidity } from "@/domain/policies/notice-validity-auditor";
 import { classifyUrgency } from "@/domain/policies/urgency-classifier";
+import { groundExtractionToSource } from "@/domain/sanitization/ground-extraction";
 import { sanitizeCitizenInput } from "@/domain/sanitization/input-sanitizer";
 import type { AttachmentInput } from "@/shared/validation/compile-schemas";
 import type { NoticeExtractorPort } from "@/application/ports/notice-extractor-port";
@@ -53,21 +55,16 @@ export async function compileAdhikarPlanUseCase(
   });
 
   const deadlineSummary = calculateStatutoryDeadline({
-    noticeDateIso: entity.noticeDateIso,
-    responseWindowDays: entity.responseWindowDays,
-    businessDaysOnly: entity.businessDaysOnly,
-    holidayDatesIso: verification.holidayDatesIso,
-    referenceTodayIso,
+    noticeDateIso: entity.noticeDateIso, responseWindowDays: entity.responseWindowDays,
+    businessDaysOnly: entity.businessDaysOnly, holidayDatesIso: verification.holidayDatesIso, referenceTodayIso,
   });
   return compileAppealPacket({
-    planId: crypto.randomUUID(),
-    generatedAtIso: new Date().toISOString(),
-    extractorMode,
-    entity,
-    deadlineSummary,
+    planId: crypto.randomUUID(), generatedAtIso: new Date().toISOString(), extractorMode,
+    entity, deadlineSummary,
     documentGap: solveEvidenceGaps(entity.noticeCategory, entity.submittedDocuments),
     urgency: classifyUrgency(entity, deadlineSummary),
-    verifiedStatutes: verification.records,
-    sanitization,
+    verifiedStatutes: verification.records, sanitization,
+    proceduralDefects: auditNoticeValidity(entity, sanitization.sanitizedText),
+    groundingWarnings: groundExtractionToSource(sanitization.sanitizedText, entity),
   });
 }

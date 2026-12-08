@@ -1,21 +1,21 @@
 {
-  "generatedAtIso": "2026-12-08T15:33:15.726Z",
+  "generatedAtIso": "2026-12-08T15:52:57.765Z",
   "coverage": {
     "provider": "@vitest/coverage-v8",
     "statementsPct": 100,
-    "branchesPct": 98.75,
-    "functionsPct": 99.52,
+    "branchesPct": 98.86,
+    "functionsPct": 99.08,
     "linesPct": 100
   },
   "mutation": {
     "tool": "@stryker-mutator/core",
     "scope": "src/domain/**/*.ts",
-    "killed": 501,
+    "killed": 640,
     "timeout": 6,
     "survived": 0,
     "noCoverage": 0,
     "ignored": 0,
-    "totalEvaluated": 507,
+    "totalEvaluated": 646,
     "scorePct": 100,
     "perFile": {
       "src/domain/policies/action-step-builder.ts": {
@@ -26,7 +26,14 @@
         "scorePct": 100
       },
       "src/domain/policies/appeal-packet-compiler.ts": {
-        "killed": 80,
+        "killed": 94,
+        "timeout": 0,
+        "survived": 0,
+        "noCoverage": 0,
+        "scorePct": 100
+      },
+      "src/domain/policies/clarification-patcher.ts": {
+        "killed": 61,
         "timeout": 0,
         "survived": 0,
         "noCoverage": 0,
@@ -46,6 +53,13 @@
         "noCoverage": 0,
         "scorePct": 100
       },
+      "src/domain/policies/notice-validity-auditor.ts": {
+        "killed": 47,
+        "timeout": 0,
+        "survived": 0,
+        "noCoverage": 0,
+        "scorePct": 100
+      },
       "src/domain/policies/offline-fallback-extractor.ts": {
         "killed": 150,
         "timeout": 0,
@@ -55,6 +69,13 @@
       },
       "src/domain/policies/urgency-classifier.ts": {
         "killed": 58,
+        "timeout": 0,
+        "survived": 0,
+        "noCoverage": 0,
+        "scorePct": 100
+      },
+      "src/domain/sanitization/ground-extraction.ts": {
+        "killed": 17,
         "timeout": 0,
         "survived": 0,
         "noCoverage": 0,

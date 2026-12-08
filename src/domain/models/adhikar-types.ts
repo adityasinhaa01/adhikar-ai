@@ -17,6 +17,24 @@ export type EvidenceOrigin =
   | "POLICY_INFERRED"
   | "MISSING_REQUIRED";
 
+/** Procedural defect codes detected during notice validity auditing. */
+export type ProceduralDefectCode = "TRUNCATED_WINDOW" | "COERCIVE_WAIVER" | "MISSING_DOCKET_REF";
+
+/** Structured procedural defect or statutory trap detected in a government notice. */
+export interface ProceduralDefect {
+  readonly code: ProceduralDefectCode;
+  readonly severity: "HIGH" | "MEDIUM";
+  readonly summary: string;
+  readonly legalBasis: string;
+}
+
+/** Deterministic state patch emitted by clarification to update a compiled plan. */
+export interface PlanMutationPatch {
+  readonly resolvedDocumentIds?: readonly string[] | undefined;
+  readonly correctedServiceDateIso?: string | undefined;
+  readonly additionalFacts?: readonly string[] | undefined;
+}
+
 /** Structured notice metadata extracted by Gemini or deterministic fallback rules. */
 export interface ExtractedNoticeEntity {
   readonly noticeCategory: NoticeCategory;
@@ -25,6 +43,7 @@ export interface ExtractedNoticeEntity {
   readonly responseWindowDays: number | null;
   readonly businessDaysOnly: boolean;
   readonly statutoryCitation: string | null;
+  readonly referenceNumber?: string | null | undefined;
   readonly statedReason: string;
   readonly submittedDocuments: readonly string[];
   readonly vulnerableIndicators: readonly string[];
@@ -87,4 +106,6 @@ export interface CompiledAdhikarPlan {
   readonly actions: readonly CompiledActionStep[];
   readonly formalAppealDraft: string;
   readonly safetyDisclaimer: string;
+  readonly proceduralDefects?: readonly ProceduralDefect[] | undefined;
+  readonly groundingWarnings?: readonly string[] | undefined;
 }

@@ -1,6 +1,6 @@
 # Code Quality Report
 
-Generated: 2026-12-08T15:33:15.726Z
+Generated: 2026-12-08T15:52:57.765Z
 
 ## Static Analysis & Quality Gates
 
@@ -14,7 +14,7 @@ Generated: 2026-12-08T15:33:15.726Z
 
 ## Per-File Size & Function Count (`src/**/*.{ts,tsx}`)
 
-Total source files analyzed: **59**
+Total source files analyzed: **62**
 
 | File | Lines | Functions |
 |---|---:|---:|
@@ -26,23 +26,26 @@ Total source files analyzed: **59**
 | `src/application/ports/clarify-assistant-port.ts` | 15 | 0 |
 | `src/application/ports/notice-extractor-port.ts` | 20 | 0 |
 | `src/application/ports/statutory-verifier-port.ts` | 21 | 0 |
-| `src/application/use-cases/compile-adhikar-plan.ts` | 74 | 2 |
-| `src/domain/models/adhikar-types.ts` | 91 | 0 |
+| `src/application/use-cases/compile-adhikar-plan.ts` | 71 | 2 |
+| `src/domain/models/adhikar-types.ts` | 112 | 0 |
 | `src/domain/policies/action-step-builder.ts` | 43 | 1 |
-| `src/domain/policies/appeal-packet-compiler.ts` | 120 | 7 |
+| `src/domain/policies/appeal-packet-compiler.ts` | 136 | 9 |
+| `src/domain/policies/clarification-patcher.ts` | 78 | 6 |
 | `src/domain/policies/deadline-calculator.ts` | 112 | 9 |
 | `src/domain/policies/evidence-gap-solver.ts` | 75 | 5 |
+| `src/domain/policies/notice-validity-auditor.ts` | 43 | 1 |
 | `src/domain/policies/offline-fallback-extractor.ts` | 77 | 8 |
 | `src/domain/policies/urgency-classifier.ts` | 30 | 5 |
+| `src/domain/sanitization/ground-extraction.ts` | 25 | 1 |
 | `src/domain/sanitization/input-sanitizer.ts` | 38 | 1 |
 | `src/features/action-compiler/ActionPlanTabs.tsx` | 87 | 4 |
-| `src/features/action-compiler/ActionPlanView.tsx` | 109 | 14 |
+| `src/features/action-compiler/ActionPlanView.tsx` | 110 | 14 |
 | `src/features/action-compiler/AppealExportModal.tsx` | 90 | 11 |
-| `src/features/action-compiler/ClarificationChatPanel.tsx` | 73 | 9 |
+| `src/features/action-compiler/ClarificationChatPanel.tsx` | 74 | 9 |
 | `src/features/action-compiler/ClarificationMessageList.tsx` | 81 | 8 |
 | `src/features/action-compiler/DeadlineCard.tsx` | 60 | 3 |
 | `src/features/action-compiler/DocumentGapCard.tsx` | 92 | 10 |
-| `src/features/action-compiler/EpistemicLedger.tsx` | 80 | 8 |
+| `src/features/action-compiler/EpistemicLedger.tsx` | 96 | 11 |
 | `src/features/action-compiler/bilingual-presenter.ts` | 81 | 3 |
 | `src/features/action-compiler/ics-calendar-builder.ts` | 62 | 6 |
 | `src/features/action-compiler/speech-readout.ts` | 33 | 3 |
@@ -56,9 +59,9 @@ Total source files analyzed: **59**
 | `src/features/workspace/LandingOverview.tsx` | 56 | 2 |
 | `src/features/workspace/WorkspaceHeader.tsx` | 42 | 2 |
 | `src/features/workspace/compile-api-client.ts` | 48 | 3 |
-| `src/features/workspace/use-adhikar-controller.ts` | 67 | 14 |
+| `src/features/workspace/use-adhikar-controller.ts` | 70 | 16 |
 | `src/infrastructure/composition/service-factory.ts` | 40 | 2 |
-| `src/infrastructure/gemini/clarify-prompt-helpers.ts` | 86 | 7 |
+| `src/infrastructure/gemini/clarify-prompt-helpers.ts` | 110 | 8 |
 | `src/infrastructure/gemini/extraction-prompt.ts` | 56 | 1 |
 | `src/infrastructure/gemini/gemini-clarify-assistant.ts` | 55 | 1 |
 | `src/infrastructure/gemini/gemini-notice-extractor.ts` | 84 | 2 |
@@ -74,6 +77,6 @@ Total source files analyzed: **59**
 | `src/shared/errors/app-error.ts` | 27 | 1 |
 | `src/shared/http/api-route-helpers.ts` | 130 | 14 |
 | `src/shared/utilities/redacting-logger.ts` | 44 | 6 |
-| `src/shared/validation/clarify-schemas.ts` | 73 | 0 |
+| `src/shared/validation/clarify-schemas.ts` | 92 | 0 |
 | `src/shared/validation/compile-schemas.ts` | 53 | 0 |
 | `src/shared/validation/magic-bytes.ts` | 50 | 11 |
