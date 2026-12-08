@@ -1,8 +1,9 @@
 "use client";
 
-import { FileCheck2, Languages, MessageSquare, Volume2, VolumeX } from "lucide-react";
+import { FileCheck2, Languages, MessageSquare, ShieldCheck, Volume2, VolumeX } from "lucide-react";
 import type { JSX } from "react";
-import type { CompiledAdhikarPlan, UrgencyTier } from "@/domain/models/adhikar-types";
+import type { CompiledAdhikarPlan, ResponsePosture, UrgencyTier } from "@/domain/models/adhikar-types";
+import { getResponseStrategyOptions } from "@/domain/policies/response-strategy-matrix";
 import type { ActionPlanLanguage, BilingualLabels } from "@/features/action-compiler/bilingual-presenter";
 
 export type SectionTab = "plan" | "chatbot" | "ledger";
@@ -18,12 +19,23 @@ const URGENCY_ACCENT: Record<UrgencyTier, string> = {
 interface StatusBannerProps {
   readonly plan: CompiledAdhikarPlan;
   readonly cached: boolean;
+  readonly piiTokenCount?: number | undefined;
   readonly lang: ActionPlanLanguage;
   readonly labels: BilingualLabels;
   readonly speaking: boolean;
   readonly onToggleLang: () => void;
   readonly onToggleSpeech: () => void;
   readonly onOpenExport: () => void;
+}
+
+function PiiShieldBadge({ count }: { readonly count?: number | undefined }) {
+  if (!count || count <= 0) return null;
+  return (
+    <p className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+      <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+      Zero-Knowledge PII Shield Active ({count})
+    </p>
+  );
 }
 
 export function StatusBanner(props: StatusBannerProps): JSX.Element {
@@ -38,6 +50,7 @@ export function StatusBanner(props: StatusBannerProps): JSX.Element {
           {plan.extractorMode === "GEMINI_LIVE" ? <span className="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" /> : null}
           <span>{labels.urgencyLabel} · Mode: {plan.extractorMode}{cached ? " · SHA-256 Cache Hit" : ""}</span>
         </p>
+        <PiiShieldBadge count={props.piiTokenCount} />
         <p className="mt-1 text-[1.2rem] font-bold">{deadlineText}</p>
       </div>
       <div className="flex flex-wrap gap-2.5">
@@ -79,6 +92,31 @@ export function SectionTabsBar({ activeTab, onSelect }: { readonly activeTab: Se
         >
           {tab.hasChatIcon ? <MessageSquare className="h-4 w-4" aria-hidden="true" /> : null}
           <span>{tab.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function PostureSelectorBar(props: {
+  readonly plan: CompiledAdhikarPlan;
+  readonly onSelectPosture?: ((posture: ResponsePosture) => void) | undefined;
+}): JSX.Element | null {
+  if (!props.onSelectPosture) return null;
+  const active = props.plan.responsePosture ?? "contest";
+  const options = getResponseStrategyOptions(props.plan);
+  return (
+    <div role="group" aria-label="Response posture strategy" className="no-print grid gap-2 rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 md:grid-cols-3">
+      {options.map((opt) => (
+        <button
+          key={opt.posture}
+          type="button"
+          aria-pressed={active === opt.posture}
+          onClick={() => props.onSelectPosture?.(opt.posture)}
+          className={`rounded-lg border p-2.5 text-left transition ${active === opt.posture ? "border-[var(--accent-terracotta)] bg-[var(--bg-elevated)]" : "border-[var(--border-subtle)] hover:border-[var(--accent-warm)]"}`}
+        >
+          <span className="block text-xs font-bold">{opt.title}</span>
+          <span className="mt-0.5 block text-[11px] text-[var(--text-muted)]">{opt.riskTradeoff}</span>
         </button>
       ))}
     </div>

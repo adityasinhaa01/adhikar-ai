@@ -1,21 +1,21 @@
 {
-  "generatedAtIso": "2026-12-08T15:52:57.765Z",
+  "generatedAtIso": "2026-12-08T19:04:27.451Z",
   "coverage": {
     "provider": "@vitest/coverage-v8",
     "statementsPct": 100,
-    "branchesPct": 98.86,
-    "functionsPct": 99.08,
+    "branchesPct": 98.9,
+    "functionsPct": 98.68,
     "linesPct": 100
   },
   "mutation": {
     "tool": "@stryker-mutator/core",
     "scope": "src/domain/**/*.ts",
-    "killed": 640,
+    "killed": 729,
     "timeout": 6,
     "survived": 0,
     "noCoverage": 0,
     "ignored": 0,
-    "totalEvaluated": 646,
+    "totalEvaluated": 735,
     "scorePct": 100,
     "perFile": {
       "src/domain/policies/action-step-builder.ts": {
@@ -67,8 +67,22 @@
         "noCoverage": 0,
         "scorePct": 100
       },
+      "src/domain/policies/response-strategy-matrix.ts": {
+        "killed": 35,
+        "timeout": 0,
+        "survived": 0,
+        "noCoverage": 0,
+        "scorePct": 100
+      },
       "src/domain/policies/urgency-classifier.ts": {
         "killed": 58,
+        "timeout": 0,
+        "survived": 0,
+        "noCoverage": 0,
+        "scorePct": 100
+      },
+      "src/domain/sanitization/client-pii-vault.ts": {
+        "killed": 54,
         "timeout": 0,
         "survived": 0,
         "noCoverage": 0,

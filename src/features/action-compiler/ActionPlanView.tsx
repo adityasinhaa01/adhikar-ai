@@ -2,8 +2,8 @@
 
 import { useEffect, useState, type JSX } from "react";
 import { ExternalLink } from "lucide-react";
-import type { CompiledActionStep, CompiledAdhikarPlan, PlanMutationPatch } from "@/domain/models/adhikar-types";
-import { SectionTabsBar, StatusBanner, type SectionTab } from "@/features/action-compiler/ActionPlanTabs";
+import type { CompiledActionStep, CompiledAdhikarPlan, PlanMutationPatch, ResponsePosture } from "@/domain/models/adhikar-types";
+import { PostureSelectorBar, SectionTabsBar, StatusBanner, type SectionTab } from "@/features/action-compiler/ActionPlanTabs";
 import { AppealExportModal } from "@/features/action-compiler/AppealExportModal";
 import { getBilingualLabels, type ActionPlanLanguage } from "@/features/action-compiler/bilingual-presenter";
 import { ClarificationChatPanel } from "@/features/action-compiler/ClarificationChatPanel";
@@ -15,8 +15,10 @@ import { speakActionPlan, stopSpeechReadout } from "@/features/action-compiler/s
 interface ActionPlanViewProps {
   readonly plan: CompiledAdhikarPlan;
   readonly cached: boolean;
+  readonly piiVault?: Readonly<Record<string, string>> | undefined;
   readonly locationContext: string;
   readonly onRecompileWithDocument: (doc: string) => void;
+  readonly onSelectPosture?: ((posture: ResponsePosture) => void) | undefined;
   readonly onApplyPlanPatch?: ((patch: PlanMutationPatch) => void) | undefined;
   readonly chatOpenSignal?: number;
 }
@@ -75,12 +77,13 @@ function PlanTabBody(props: {
   );
 }
 
-export function ActionPlanView({ plan, cached, locationContext, onRecompileWithDocument, onApplyPlanPatch, chatOpenSignal }: ActionPlanViewProps): JSX.Element {
+export function ActionPlanView({ plan, cached, piiVault, locationContext, onRecompileWithDocument, onSelectPosture, onApplyPlanPatch, chatOpenSignal }: ActionPlanViewProps): JSX.Element {
   const [speaking, setSpeaking] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [lang, setLang] = useState<ActionPlanLanguage>("en");
   const [activeTab, setActiveTab] = useState<SectionTab>("plan");
   const labels = getBilingualLabels(lang, plan.urgency);
+  const piiTokenCount = piiVault ? Object.keys(piiVault).length : 0;
 
   useEffect(() => () => stopSpeechReadout(), []);
   useEffect(() => { if (chatOpenSignal && chatOpenSignal > 0) setActiveTab("chatbot"); }, [chatOpenSignal]);
@@ -93,7 +96,8 @@ export function ActionPlanView({ plan, cached, locationContext, onRecompileWithD
 
   return (
     <div className="space-y-5">
-      <StatusBanner plan={plan} cached={cached} lang={lang} labels={labels} speaking={speaking} onToggleLang={() => setLang((prev) => (prev === "en" ? "hi" : "en"))} onToggleSpeech={handleSpeechToggle} onOpenExport={() => setExportOpen(true)} />
+      <StatusBanner plan={plan} cached={cached} piiTokenCount={piiTokenCount} lang={lang} labels={labels} speaking={speaking} onToggleLang={() => setLang((prev) => (prev === "en" ? "hi" : "en"))} onToggleSpeech={handleSpeechToggle} onOpenExport={() => setExportOpen(true)} />
+      <PostureSelectorBar plan={plan} onSelectPosture={onSelectPosture} />
       <SectionTabsBar activeTab={activeTab} onSelect={setActiveTab} />
       <PlanTabBody activeTab={activeTab} plan={plan} locationContext={locationContext} labels={labels} />
       <div className={activeTab === "chatbot" ? "space-y-4" : "hidden"}>
@@ -103,7 +107,7 @@ export function ActionPlanView({ plan, cached, locationContext, onRecompileWithD
         <EpistemicLedger claims={plan.claims} heading={labels.ledgerHeading} defects={plan.proceduralDefects} groundingWarnings={plan.groundingWarnings} />
       </div>
       <p className="rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-7 py-4 text-sm text-[var(--text-muted)]">{plan.safetyDisclaimer}</p>
-      <AppealExportModal isOpen={exportOpen} plan={plan} onClose={() => setExportOpen(false)} />
+      <AppealExportModal isOpen={exportOpen} plan={plan} piiVault={piiVault} onClose={() => setExportOpen(false)} />
     </div>
   );
 }

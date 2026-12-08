@@ -1,6 +1,6 @@
 # Code Quality Report
 
-Generated: 2026-12-08T15:52:57.765Z
+Generated: 2026-12-08T19:04:27.451Z
 
 ## Static Analysis & Quality Gates
 
@@ -14,7 +14,7 @@ Generated: 2026-12-08T15:52:57.765Z
 
 ## Per-File Size & Function Count (`src/**/*.{ts,tsx}`)
 
-Total source files analyzed: **62**
+Total source files analyzed: **64**
 
 | File | Lines | Functions |
 |---|---:|---:|
@@ -27,7 +27,7 @@ Total source files analyzed: **62**
 | `src/application/ports/notice-extractor-port.ts` | 20 | 0 |
 | `src/application/ports/statutory-verifier-port.ts` | 21 | 0 |
 | `src/application/use-cases/compile-adhikar-plan.ts` | 71 | 2 |
-| `src/domain/models/adhikar-types.ts` | 112 | 0 |
+| `src/domain/models/adhikar-types.ts` | 124 | 0 |
 | `src/domain/policies/action-step-builder.ts` | 43 | 1 |
 | `src/domain/policies/appeal-packet-compiler.ts` | 136 | 9 |
 | `src/domain/policies/clarification-patcher.ts` | 78 | 6 |
@@ -35,12 +35,14 @@ Total source files analyzed: **62**
 | `src/domain/policies/evidence-gap-solver.ts` | 75 | 5 |
 | `src/domain/policies/notice-validity-auditor.ts` | 43 | 1 |
 | `src/domain/policies/offline-fallback-extractor.ts` | 77 | 8 |
+| `src/domain/policies/response-strategy-matrix.ts` | 59 | 2 |
 | `src/domain/policies/urgency-classifier.ts` | 30 | 5 |
+| `src/domain/sanitization/client-pii-vault.ts` | 50 | 4 |
 | `src/domain/sanitization/ground-extraction.ts` | 25 | 1 |
 | `src/domain/sanitization/input-sanitizer.ts` | 38 | 1 |
-| `src/features/action-compiler/ActionPlanTabs.tsx` | 87 | 4 |
-| `src/features/action-compiler/ActionPlanView.tsx` | 110 | 14 |
-| `src/features/action-compiler/AppealExportModal.tsx` | 90 | 11 |
+| `src/features/action-compiler/ActionPlanTabs.tsx` | 125 | 8 |
+| `src/features/action-compiler/ActionPlanView.tsx` | 114 | 14 |
+| `src/features/action-compiler/AppealExportModal.tsx` | 94 | 11 |
 | `src/features/action-compiler/ClarificationChatPanel.tsx` | 74 | 9 |
 | `src/features/action-compiler/ClarificationMessageList.tsx` | 81 | 8 |
 | `src/features/action-compiler/DeadlineCard.tsx` | 60 | 3 |
@@ -59,7 +61,7 @@ Total source files analyzed: **62**
 | `src/features/workspace/LandingOverview.tsx` | 56 | 2 |
 | `src/features/workspace/WorkspaceHeader.tsx` | 42 | 2 |
 | `src/features/workspace/compile-api-client.ts` | 48 | 3 |
-| `src/features/workspace/use-adhikar-controller.ts` | 70 | 16 |
+| `src/features/workspace/use-adhikar-controller.ts` | 72 | 18 |
 | `src/infrastructure/composition/service-factory.ts` | 40 | 2 |
 | `src/infrastructure/gemini/clarify-prompt-helpers.ts` | 110 | 8 |
 | `src/infrastructure/gemini/extraction-prompt.ts` | 56 | 1 |

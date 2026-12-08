@@ -17,6 +17,17 @@ export type EvidenceOrigin =
   | "POLICY_INFERRED"
   | "MISSING_REQUIRED";
 
+/** Strategic legal response posture chosen by the citizen. */
+export type ResponsePosture = "contest" | "comply_under_protest" | "request_extension";
+
+/** Strategic posture option with tradeoff and statutory rationale. */
+export interface ResponseStrategyOption {
+  readonly posture: ResponsePosture;
+  readonly title: string;
+  readonly riskTradeoff: string;
+  readonly statutoryRationale: string;
+}
+
 /** Procedural defect codes detected during notice validity auditing. */
 export type ProceduralDefectCode = "TRUNCATED_WINDOW" | "COERCIVE_WAIVER" | "MISSING_DOCKET_REF";
 
@@ -106,6 +117,7 @@ export interface CompiledAdhikarPlan {
   readonly actions: readonly CompiledActionStep[];
   readonly formalAppealDraft: string;
   readonly safetyDisclaimer: string;
+  readonly responsePosture?: ResponsePosture | undefined;
   readonly proceduralDefects?: readonly ProceduralDefect[] | undefined;
   readonly groundingWarnings?: readonly string[] | undefined;
 }
